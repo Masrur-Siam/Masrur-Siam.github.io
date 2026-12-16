@@ -1,0 +1,69 @@
+{{ if .Site.Params.hero.enable | default false }}
+{{- $hero := .Site.Language.Params.hero | default .Site.Params.hero -}}
+<section id="hero" class="py-5 align-middle">
+    <div class="container px-3 px-sm-5 px-md-5 px-lg-5 pt-lg-3">
+        <div class="row align-items-center">
+            <div class="col-sm-12 col-md-12 col-lg-8 content" id="primary-font">
+                <div class="hero-badge-pill">
+                    <span>⚡</span> Available for Full-Stack, SaaS &amp; AI Projects
+                </div>
+                <span class="subtitle d-block">
+                    {{ $hero.intro }}
+                </span>
+                <h1 class="hero-gradient-name">
+                    {{ $hero.title }}
+                </h1>
+                <h2 class="hero-typewriter" id="hero-typewriter">
+                    {{ $hero.subtitle }}
+                </h2>
+                <p class="hero-content">
+                    {{ $hero.content | markdownify }}
+                </p>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3 justify-content-center justify-content-lg-start">
+                    {{ if .Site.Params.hero.button.enable }}
+                    <a href="{{ .Site.Params.hero.button.url }}" class="btn btn-primary-custom">
+                        <i class="fas fa-file-alt me-1"></i> {{ $hero.button.name | default .Site.Params.hero.button.name }}
+                    </a>
+                    {{ end }}
+                    <a href="/projects" class="btn btn-outline-themed">
+                        <i class="fas fa-rocket me-1"></i> Projects ({{ len (where .Site.RegularPages "Type" "projects") }})
+                    </a>
+                    <a href="/still-working" class="btn btn-outline-themed">
+                        <i class="fas fa-flask me-1"></i> Still Working ({{ len (where .Site.RegularPages "Type" "still-working") }})
+                    </a>
+                    <span class="ms-lg-2">
+                        {{- partial "sections/hero/social.html" . -}}
+                    </span>
+                </div>
+
+                <div class="hero-stats-grid">
+                    <div class="hero-stat-box reveal-item">
+                        <div class="hero-stat-num">24+</div>
+                        <div class="hero-stat-label">GitHub Repos</div>
+                    </div>
+                    <div class="hero-stat-box reveal-item">
+                        <div class="hero-stat-num">{{ len (where .Site.RegularPages "Type" "projects") }}</div>
+                        <div class="hero-stat-label">Complete Projects</div>
+                    </div>
+                    <div class="hero-stat-box reveal-item">
+                        <div class="hero-stat-num">8+</div>
+                        <div class="hero-stat-label">Core Languages</div>
+                    </div>
+                    <div class="hero-stat-box reveal-item">
+                        <div class="hero-stat-num">GUB</div>
+                        <div class="hero-stat-label">B.Sc. in CSE</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12 col-lg-4 text-center mb-4 mb-lg-0">
+                <div class="hero-avatar-wrap">
+                    <img src="{{ .Site.Params.hero.image }}"
+                        class="img-thumbnail mx-auto hero-avatar-img"
+                        alt="{{ .Site.Params.title }} profile image"
+                    >
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}

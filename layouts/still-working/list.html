@@ -1,0 +1,68 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Title }} of {{ .Site.Title }}">
+<link rel="stylesheet" href="{{ (printf "%scss/projects.css" (.Site.Params.staticPath | default "")) | relURL }}" media="all">
+<script defer src="{{ (printf "%sfontawesome-6/all-6.4.2.js" (.Site.Params.staticPath | default "")) | relURL }}"></script>
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<div class="container pt-5 pb-5" id="projects">
+    <h2 class="text-center pb-2">{{ .Title }}</h2>
+    <p class="text-center text-muted mb-3">
+        Work-in-progress prototypes, university DBMS &amp; web lab reports, UI templates, and experimental builds ({{ len .Pages }} repositories).
+    </p>
+    <div class="text-center mb-4">
+        <a href="/projects" class="btn btn-sm btn-outline-themed">← Back to Complete CV Projects</a>
+    </div>
+
+    <div class="row" id="projects-grid">
+        {{ range .Pages.ByDate.Reverse }}
+        <div class="col-lg-4 col-md-6 my-3 project-card-col reveal-item">
+            <div class="card my-3 h-100" title="{{ .Title }}">
+                <div class="card-head">
+                    <a href="{{ .RelPermalink }}">
+                        <img class="card-img-top project-card-img" src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy">
+                    </a>
+                </div>
+                <div class="card-body bg-transparent p-3">
+                    <div class="pb-2 bg-transparent">
+                        <span class="badge project-cat-badge">WIP / Lab</span>
+                        {{ range first 3 .Params.badges }}
+                        <span class="badge badge-secondary">{{ . }}</span>
+                        {{ end }}
+                    </div>
+                    <h5 class="card-title bg-transparent">{{ .Title | truncate 55 }}</h5>
+                    <div class="card-text bg-transparent secondary-font">
+                        {{ with .Description }}{{ . | truncate 120 }}{{ else }}{{ .Summary | plainify | truncate 120 }}{{ end }}
+                    </div>
+                </div>
+                <div class="card-footer py-3 d-flex align-items-center justify-content-between">
+                    <div>
+                        {{ with .Params.repo_link }}
+                        <span class="m-1 mx-2">
+                            <a href="{{ . }}" target="_blank" rel="noopener" title="GitHub Repository">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </span>
+                        {{ end }}
+                        {{ with .Params.external_link }}
+                        <span class="m-1 mx-2">
+                            <a href="{{ . }}" target="_blank" rel="noopener" title="Live Preview / GitHub Pages">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </span>
+                        {{ end }}
+                    </div>
+                    <span class="float-end">
+                        <a class="btn btn-sm" href="{{ .RelPermalink }}">Know more</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

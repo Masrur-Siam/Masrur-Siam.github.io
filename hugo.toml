@@ -2,74 +2,212 @@ baseURL = 'https://Masrur-Siam.github.io/'
 title = "Masrur Hossain Siam | Software Developer"
 theme = "hugo-profile"
 
+[pagination]
+    pagerSize = 24
+
 [params]
     # --- Site Branding ---
     title = "Masrur Siam"
     name = "Masrur Hossain Siam"
-    description = "Building Scalable SaaS, Mobile Apps, and AI Workflows."
+    description = "Full Stack Developer, SaaS & AI Systems Engineer — Portfolio, Projects & Resume."
     favicon = "/images/avatar.jpg"
-    
+
     # --- Global Configuration ---
     disableThemeCredit = true
     disablePageInfo = true
     disableReadingTime = true
-    themeMode = "dark" 
-    customCSS = ["css/custom.css"]
+    animate = true
+
+    [params.theme]
+        defaultTheme = "dark"
+
+    [params.color]
+        textColor = "#1e293b"
+        secondaryTextColor = "#475569"
+        textLinkColor = "#2563eb"
+        backgroundColor = "#f1f5f9"
+        secondaryBackgroundColor = "#e2e8f0"
+        primaryColor = "#2563eb"
+        secondaryColor = "#ffffff"
+
+        [params.color.darkmode]
+            textColor = "#f1f5f9"
+            secondaryTextColor = "#94a3b8"
+            textLinkColor = "#38bdf8"
+            backgroundColor = "#0b1120"
+            secondaryBackgroundColor = "#1e293b"
+            primaryColor = "#38bdf8"
+            secondaryColor = "#111827"
+
+    [params.navbar]
+        align = "ms-auto"
+        brandName = "Masrur Siam"
+        disableSearch = false
+        searchPlaceholder = "Search..."
+        [params.navbar.stickyNavBar]
+            enable = true
+            showOnScrollUp = true
+        [params.navbar.menus]
+            disableAbout = true
+            disableExperience = true
+            disableEducation = true
+            disableProjects = true
+            disableAchievements = true
+            disableContact = true
 
     # ==========================================
-# HERO SECTION UPDATES
-# ==========================================
-[params.hero]
-  enable = true
-  title = "Hi, I am Masrur Hossain Siam"
-  subtitle = "Full Stack Developer | Software Engineer | SaaS & Mobile App Developer"
-  typewriter = [
-    "Full Stack Software Engineer",
-    "SaaS Architecture & Web Specialist",
-    "Native Android App Developer",
-    "Prompt Engineering & AI Automation"
-  ]
-  description = "Versatile, product-minded Software Engineer specializing in building scalable full-stack web platforms, multi-tenant SaaS applications, and native Android applications with AI-driven workflows."
-  image = "/images/avatar.jpg" # আপনার ছবির সঠিক পাঠ বা ফাইল নাম দিন
+    # HERO SECTION
+    # ==========================================
+    [params.hero]
+        enable = true
+        intro = "Hi, I am"
+        title = "Masrur Hossain Siam"
+        subtitle = "Full Stack Developer | Founder @ OmniTech.bond | SaaS & AI Engineer"
+        content = "B.Sc. CSE undergraduate at Green University of Bangladesh & Founder of OmniTech.bond — building full-stack web platforms, multi-tenant SaaS, AI automation studios, WebRTC & FFmpeg streaming engines, Android apps, and scalable database systems."
+        image = "/images/avatar.jpg"
+        roundImage = true
+        [params.hero.bottomImage]
+            enable = false
+        [params.hero.button]
+            enable = true
+            name = "View Resume / CV"
+            url = "/resume"
+            download = false
+            newPage = false
+        [params.hero.socialLinks]
+            [[params.hero.socialLinks.fontAwesomeIcons]]
+                icon = "fab fa-github"
+                url = "https://github.com/Masrur-Siam"
+            [[params.hero.socialLinks.fontAwesomeIcons]]
+                icon = "fab fa-linkedin"
+                url = "https://linkedin.com/in/masrur-siam"
+            [[params.hero.socialLinks.fontAwesomeIcons]]
+                icon = "fas fa-envelope"
+                url = "mailto:seaimmolla@gmail.com"
 
     # ==========================================
-# ABOUT ME SECTION UPDATES
-# ==========================================
-[params.about]
-  enable = true
-  title = "About Me"
-  content = "Versatile and product-minded Software Engineer with strong hands-on experience in building full-stack web platforms, multi-tenant SaaS architectures, and native Android applications. Proficient in designing end-to-end system architectures, building secure REST APIs, automated background tasks, and SQL databases. Highly skilled in leverage-based AI workflow automation, advanced prompt engineering, and modern UI/UX design."
+    # ABOUT ME SECTION
+    # ==========================================
+    [params.about]
+        enable = true
+        title = "About Me"
+        image = "/images/avatar.jpg"
+        content = "Versatile, product-minded Software Engineer and Founder of OmniTech.bond (https://omnitech.bond/), with strong hands-on experience designing full-stack web platforms, multi-tenant SaaS architectures, AI desktop studios, WebRTC P2P tools, and Android/PWA applications. Based in Narayanganj, Bangladesh and currently pursuing a B.Sc. in Computer Science & Engineering at Green University of Bangladesh."
+        [params.about.skills]
+            enable = true
+            title = "Core Technologies & Engineering Stack:"
+            items = [
+                "TypeScript & JavaScript (ES6+)",
+                "React 19, Next.js 16 & Vite",
+                "Python (AI, Sherpa-ONNX & Desktop)",
+                "PHP 8.x, MySQL & PostgreSQL",
+                "Supabase, Deno Edge Functions & pg_cron",
+                "Tailwind CSS, HTML5, CSS3 & Bootstrap 5",
+                "Java, Kotlin & C (Algorithms)",
+                "WebRTC (PeerJS), Three.js & FFmpeg",
+                "Hugo, Git & GitHub Actions"
+            ]
 
-    # --- Contact Details (Used in Contact Section) ---
-    email = "seaimmolla@gmail.com"
-    location = "Narayanganj, Bangladesh"
-    phone = "+8801812497901"
+    # ==========================================
+    # EXPERIENCE SECTION
+    # ==========================================
+    [params.experience]
+        enable = true
+        title = "Experience"
+        [[params.experience.items]]
+            company = "OmniTech.bond"
+            companyUrl = "https://omnitech.bond/"
+            [[params.experience.items.jobs]]
+                name = "Founder & Lead Full-Stack Software Developer"
+                date = "Jan 2024 - Present"
+                content = """
+- Founded **OmniTech.bond** (`https://omnitech.bond/`), a full-stack digital web solutions agency delivering E-Commerce stores, QR Food Ordering systems, Booking engines, Portfolio/Brand hubs, AI Chatbots (WhatsApp/Facebook), Android apps, and digital products for clients worldwide.
+- Designed and shipped production SaaS platforms (**ShopMaster**, **QShare**, **MediSync**) using Next.js, TypeScript, PHP 8.x, Supabase, and MySQL.
+- Built **DhakaFlix** (TypeScript + FFmpeg live MKV remuxing proxy indexing 39,565+ titles) and **ViralPulse AI Studio** (Python + Sherpa-ONNX offline speech-to-text & shorts clipper).
+- Engineered **Flag Battle Arena** (3D Three.js offline physics game with PWA & Capacitor Android) and **FShare** (zero-server WebRTC file transfer).
+"""
+        [[params.experience.items]]
+            company = "Green University of Bangladesh"
+            companyUrl = "https://github.com/Masrur-Siam"
+            [[params.experience.items.jobs]]
+                name = "Campus Tech Mentor & CSE Project Lead"
+                date = "2024 - Present"
+                content = """
+- Mentoring fellow CSE students in programming fundamentals, data structures, Dijkstra algorithms in C, and relational MySQL engineering.
+- Led **Group 6 (CSE-308)** in building **MediSync**, a smart digital prescription & chamber SaaS with interactive DFD/UML/SRS studio.
+- Created **DataLinkLab**, an interactive animated Data Communication simulator for line encoding, CRC, Hamming codes, and IPv4 subnetting.
+"""
 
-    # --- Footer & Social Settings (ERROR FIX) ---
-    # Structure must exactly match the theme's expectation to avoid 'Nil pointer'
+    # ==========================================
+    # EDUCATION SECTION
+    # ==========================================
+    [params.education]
+        enable = true
+        title = "Education"
+        index = false
+        [[params.education.items]]
+            title = "B.Sc. in Computer Science & Engineering (CSE)"
+            date = "2024 - Present"
+            content = "Green University of Bangladesh — Focus on Software Engineering, Database Management Systems (CSE210), Algorithms (CSE208), Data Communication, and Web Programming."
+            [params.education.items.school]
+                name = "Green University of Bangladesh"
+                url = "https://green.edu.bd"
+        [[params.education.items]]
+            title = "Higher Secondary Certificate (HSC) — Science"
+            date = "Completed"
+            content = "Strong foundation in Mathematics, Physics, and Computer Fundamentals."
+            [params.education.items.school]
+                name = "Dania College, Dhaka"
+
+    # ==========================================
+    # PROJECTS SECTION
+    # ==========================================
+    [params.projects]
+        enable = true
+        title = "Featured Projects"
+
+    # ==========================================
+    # ACHIEVEMENTS & CERTIFICATIONS
+    # ==========================================
+    [params.achievements]
+        enable = true
+        title = "Certifications & Highlights"
+        [[params.achievements.items]]
+            title = "24+ Open-Source Repositories"
+            content = "Shipped SaaS apps, AI video studios, 3D WebGL games, Chrome extensions, C algorithms, and MySQL database labs on GitHub."
+            url = "https://github.com/Masrur-Siam?tab=repositories"
+        [[params.achievements.items]]
+            title = "Web Development Fundamentals"
+            content = "Certified in HTML5, CSS3, Responsive Web Design, and Modern UI Architecture."
+        [[params.achievements.items]]
+            title = "Digital Marketing & Public Speaking"
+            content = "Certified in Digital Marketing Essentials & Public Speaking — 10 Minute School; Community Volunteer — Quantum Method."
+
+    # ==========================================
+    # CONTACT SECTION
+    # ==========================================
+    [params.contact]
+        enable = true
+        title = "Get In Touch"
+        content = "Available for Full-Stack Software Engineering, SaaS Architecture, AI Automation, and Freelance projects."
+        btnName = "Send Email"
+        btnLink = "mailto:seaimmolla@gmail.com"
+        email = "seaimmolla@gmail.com"
+        location = "Narayanganj, Bangladesh"
+        phone = "+8801812497901"
+
+    # ==========================================
+    # FOOTER & SOCIAL SETTINGS
+    # ==========================================
     [params.footer]
         enable = true
         showCopyright = true
         showSocialNetworks = true
         [params.footer.socialNetworks]
-            github = "https://github.com/masrur-siam"
+            github = "https://github.com/Masrur-Siam"
             linkedin = "https://linkedin.com/in/masrur-siam"
-            # Onyo social link thakle eivhabe add korte paren
 
-# --- Projects Section ---
-
-
-# --- Certifications ---
-[[params.certificates]]
-    name = "Web Development Fundamentals"
-    outline = "HTML & CSS"
-    icon = "code"
-[[params.certificates]]
-    name = "Digital Marketing Essentials"
-    outline = "10 Minute School"
-    icon = "chart-line"
-
-# --- Navbar Menus (Ultra Clean) ---
+# --- Clean 4-Button Navbar Menu ---
 [[menu.main]]
     name = "Home"
     url = "/"
@@ -79,27 +217,18 @@ theme = "hugo-profile"
     url = "/projects"
     weight = 2
 [[menu.main]]
-    name = "Resume"
-    url = "/resume"
+    name = "Still Working"
+    url = "/still-working"
     weight = 3
 [[menu.main]]
-    name = "Contact"
-    url = "/contact" # Direct page link
+    name = "Resume"
+    url = "/resume"
     weight = 4
-
-# --- Home Page Sections ---
-[params.sections]
-    hero = true
-    about = true
-    projects = true
-    certificates = true
-    skills = true
-    contact = true
 
 [outputs]
     home = ["HTML", "RSS", "JSON"]
 
-    [markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
+[markup]
+    [markup.goldmark]
+        [markup.goldmark.renderer]
+            unsafe = true

@@ -1,0 +1,52 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Params.description }}">
+<link rel="stylesheet" href="{{ (printf "%scss/single.css" (.Site.Params.staticPath | default "")) | relURL }}">
+<script defer src="{{ (printf "%sfontawesome-6/all-6.4.2.js" (.Site.Params.staticPath | default "")) | relURL }}"></script>
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<section id="single">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-12 col-lg-9">
+        <div class="pr-lg-4">
+          <div class="title mb-4">
+            <h1 class="text-center mb-3">{{ .Title }}</h1>
+            <div class="text-center mb-3">
+              <span class="badge project-cat-badge me-2">Still Working / Lab</span>
+              {{ .Date | time.Format "Jan 2, 2006" }}
+            </div>
+            <div class="project-action-links text-center mb-4">
+              {{ with .Params.external_link }}
+              <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-primary-custom btn-sm mx-1 my-1">
+                <i class="fas fa-external-link-alt me-1"></i> Live Preview
+              </a>
+              {{ end }}
+              {{ with .Params.repo_link }}
+              <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-outline-themed btn-sm mx-1 my-1">
+                <i class="fab fa-github me-1"></i> GitHub Repo
+              </a>
+              {{ end }}
+              <a href="/still-working" class="btn btn-outline-themed btn-sm mx-1 my-1">
+                <i class="fas fa-arrow-left me-1"></i> Still Working Page
+              </a>
+            </div>
+          </div>
+          {{ if .Params.image }}
+          <div class="featured-image">
+            <img class="img-fluid mx-auto d-block" src="{{ .Params.image }}" alt="{{ .Title }}">
+          </div>
+          {{ end }}
+          <article class="page-content p-2">
+          {{ .Content | emojify }}
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

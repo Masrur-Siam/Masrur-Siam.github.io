@@ -1,96 +1,164 @@
-[,{
-      "title": "Edge Functions",
-      "permalink": "http://localhost:1313/tags/edge-functions/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "Masrur Hossain Siam",
-      "permalink": "http://localhost:1313/",
-      "contents": "Career Objective [cite_start]To secure a professional role as a Mobile Application Developer or Software Developer where I can apply my technical expertise, contribute to innovative projects, and continue growing as a technology professional while delivering high-quality digital solutions[cite: 89, 90].\nProfessional Summary [cite_start]I am a highly motivated and detail-oriented mobile and software application developer with strong practical skills in Java, Kotlin, and Python[cite: 35, 39]. [cite_start]I have hands-on experience designing, developing, and testing mobile and web-based applications with a focus on usability, performance, and clean logic[cite: 40, 50].\n[cite_start]Alongside development, I am an experienced Prompt Engineer, with a deep understanding of how to structure effective prompts for artificial intelligence systems to achieve accurate and reliable outputs[cite: 41]. [cite_start]I am passionate about continuous learning, problem-solving, and building meaningful digital products that create real-world value[cite: 42].\n",
-      "section": ""
-    },{
-      "title": "Next.js",
-      "permalink": "http://localhost:1313/tags/next.js/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "Projects",
-      "permalink": "http://localhost:1313/projects/",
-      "contents": "",
-      "section": "projects"
-    },{
-      "title": "QShare - Privacy SaaS",
-      "permalink": "http://localhost:1313/projects/qshare/",
-      "contents": "Project Overview QShare is a modern, privacy-centric file-sharing solution built for users who prioritize data security. Traditional sharing platforms often leave temporary files on servers indefinitely, posing a long-term privacy risk. QShare solves this with a built-in auto-purge engine, ensuring your files exist only for the duration you intend.\nKey Highlights Automated Self-Destruction: Powered by Supabase Edge Functions, the system runs a background purge engine that scans and permanently deletes expired files every 5 minutes. Seamless QR Integration: Features instant QR code generation to facilitate rapid, contactless file transfers between mobile and desktop devices. Zero-Footprint Environment: By automatically scrubbing expired assets, the platform maintains a clean server environment and ensures no residual data is left behind. Enterprise-Grade Security: Utilizes Supabase Auth and Row Level Security (RLS) to ensure that data is only accessible to authorized recipients during the sharing window. Technical Deep Dive Frontend: Built with Next.js (Server Components) for high-performance rendering and SEO optimization. Backend \u0026amp; Infrastructure: Leverages the Supabase ecosystem for real-time database management and secure cloud storage. Serverless Logic: Employs Deno-based Edge Functions to handle the core purge logic without the need for a dedicated, always-on backend server. Design: Crafted with a sleek, minimalistic dark-themed UI using Tailwind CSS. Use Cases Sensitive Documents: Safely sharing temporary files like National IDs, resumes, or private photos. Quick Cross-Device Transfer: Moving files between a mobile phone and a public PC without the need for logging into email or social media. Draft Deliverables: Freelancers sharing time-sensitive drafts that should expire automatically after client review. Workflow Upload: User uploads a file and sets a custom expiration timer. Generate: The system creates a unique, secure URL and a corresponding QR code. Purge: Once the timer hits zero, the Edge Function triggers an automated deletion, removing the file from both the database and physical storage. ",
-      "section": "projects"
-    },{
-      "title": "SaaS",
-      "permalink": "http://localhost:1313/tags/saas/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "Supabase",
-      "permalink": "http://localhost:1313/tags/supabase/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "Tags",
-      "permalink": "http://localhost:1313/tags/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "CalcHubBD - Pro Suite",
-      "permalink": "http://localhost:1313/projects/calchub/",
-      "contents": "Project Overview CalcHubBD is an all-in-one calculation platform housing over 60 essential tools for both daily life and professional workflows. The platform is uniquely engineered to align with localized Bangladeshi standards, such as specific taxation rules and regional unit conversions, making it a highly relevant tool for the local market.\nCore Features 60+ Specialized Tools: Financial: Advanced Loan EMI calculators, FD/RD return estimators, and localized VAT/Tax calculation engines. Health \u0026amp; Wellness: Tools for tracking BMI, BMR, and daily water intake requirements. Academic: Precise GPA/CGPA calculators and comprehensive unit conversion tools. Business Logic: Professional tools for calculating profit margins, markups, and inventory metrics. Localized Calculation Logic: Beyond global standards, the platform integrates regional currency formats and specific taxation laws applicable in Bangladesh. Smart Global Search: Features an instant-discovery search system to help users find specific tools without navigating through complex menus. Responsive Architecture: Built with Next.js and Tailwind CSS to ensure a seamless, high-performance experience across mobile, tablet, and desktop devices. Technical Stack Frontend: Next.js (App Router) for optimized server-side rendering and high performance. Styling: Tailwind CSS for a modern, utility-first design approach. Deployment: Hosted on Vercel, optimized for lightning-fast loading speeds and global availability. Why I Built This Daily tasks often require switching between multiple apps or websites for simple calculations—whether it\u0026rsquo;s checking a bank loan EMI or a student calculating their GPA. CalcHubBD was created to eliminate this friction by consolidating all these essential tools into a single, high-speed, and reliable platform.\n",
-      "section": "projects"
-    },{
-      "title": "React",
-      "permalink": "http://localhost:1313/tags/react/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "Tailwind CSS",
-      "permalink": "http://localhost:1313/tags/tailwind-css/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "JavaScript ES6",
-      "permalink": "http://localhost:1313/tags/javascript-es6/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "MySQL",
-      "permalink": "http://localhost:1313/tags/mysql/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "PHP 8.x",
-      "permalink": "http://localhost:1313/tags/php-8.x/",
-      "contents": "",
-      "section": "tags"
-    },{
-      "title": "ShopMaster SaaS",
-      "permalink": "http://localhost:1313/projects/shopmaster/",
-      "contents": "Project Overview ShopMaster SaaS is a high-performance, web-based inventory management system designed specifically for independent retail business owners and small enterprises. Built with a focus on speed, scalability, and usability, it offers a secure multi-tenant environment where every business can manage its operations independently.\nCore Business Logic Multi-Tenant Architecture: Engineered with secure private data silos, ensuring that each shop\u0026rsquo;s data remains strictly isolated. Every business owner gets a personalized dashboard and configuration settings. Real-time Business Intelligence: The dashboard provides instant insights into total revenue, inventory volume, and detailed sales logs, enabling owners to make data-driven decisions quickly. Smart Billing \u0026amp; Stock Sync: Features an automated transaction engine that deducts stock levels in real-time upon every sale and triggers low-stock alerts to prevent inventory shortages. Professional Invoicing: Automatically generates sleek, professional PDF invoices immediately after a transaction is completed. Technical Implementation Backend: Leveraged PHP 8.x to handle complex business logic with optimized performance. Database: Utilized MySQL for relational data integrity, handling multi-tenant queries through efficient indexing. Frontend: Implemented JavaScript ES6 for dynamic inventory updates and an interactive, responsive user experience. Security: Prioritized data safety with robust protection against SQL Injection, XSS, and secure session management. Why This Project Matters ShopMaster is more than just a tool; it is a comprehensive business solution. The implementation of multi-tenancy transforms it into a true Software as a Service (SaaS) model, demonstrating a high level of technical architecture capable of scaling to support thousands of users.\nFuture Roadmap Payment Integration: Connecting local payment gateways for automated billing. Mobile App: Developing a companion app for shop owners to monitor sales on the go. Role-Based Access Control (RBAC): Implementing granular permissions for Admins, Managers, and Sales Staff. ",
-      "section": "projects"
-    },{
-      "title": "Categories",
-      "permalink": "http://localhost:1313/categories/",
-      "contents": "",
-      "section": "categories"
-    },{
-      "title": "Contact Me",
-      "permalink": "http://localhost:1313/contact/",
-      "contents": "I am available for freelance SaaS projects, mobile app development, or any technical collaboration. Feel free to reach out!\n📞 Contact Information Email: seaimmolla@gmail.com Phone: +8801812497901 Location: Narayanganj, Bangladesh 🌐 Social Media LinkedIn GitHub ",
-      "section": ""
-    },{
-      "title": "Resume",
-      "permalink": "http://localhost:1313/resume/",
-      "contents": "",
-      "section": ""
-    },{
-      "title": "Resume",
-      "permalink": "http://localhost:1313/tags/resume/",
-      "contents": "",
-      "section": "tags"
-    }]
+[
+  {
+    "title": "OmniTech.bond — Digital Web, Android & AI Solutions Platform",
+    "permalink": "/projects/omnitech/",
+    "contents": "My full-stack digital agency & SaaS solutions platform offering 8 interactive web/mobile services (E-Commerce, Food Ordering, Booking, AI Automation, Android Apps) and digital products. Web Agency E-Commerce AI Automation Android Apps Live Demos Project Overview OmniTech.bond https://omnitech.bond/ https://omnitech.bond/ is my full-stack digital web solutions agency and interactive service showcase platform serving clients locally in Bangladesh and worldwide. Built with a high-converting dark UI and SEO-first architecture, it pairs 8 core software development services with live interactive system demos and an instant-delivery digital products catalog. 8 Core Digital Services & Live Demos E-Commerce Store Engine omnitech.bond/store https://omnitech.bond/store : Complete online storefront with dynamic cart, worldwide checkout Card, PayPal, COD , coupon discounts, live inventory, and SMS order alerts. Restaurant & Food Ordering System omnitech.bond/food https://omnitech.bond/food : Smart QR menu scanning, live kitchen order dispatch, and real-time delivery status tracking. Portfolio Website Setup: Interactive developer/freelancer showcase with tech filters, downloadable PDF resume, and direct hire form. Personal Brand Hub: Creator-focused hub with video showcase, lead capture, and social integration. Booking & Appointment System: Automated calendar slot management with SMS alerts and reminders. AI Automation Service: WhatsApp, Facebook Messenger, and website chatbot automation workflows. Website Maintenance: 24/7 speed optimization, security patching, and automated cloud backups. Android App Development: Native & hybrid Android apps with Google Play Store publishing support. Digital Products Catalog Instant-delivery software & creative subscriptions including Canva Pro , ChatGPT Plus , and Adobe Creative Cloud with direct WhatsApp order integration +8801812497901 . Links Live Platform: omnitech.bond https://omnitech.bond/ Live Store Demo: omnitech.bond/store https://omnitech.bond/store Live Food Ordering Demo: omnitech.bond/food https://omnitech.bond/food",
+    "section": "projects"
+  },
+  {
+    "title": "MediSync — Live Chamber Smart Prescription Hub",
+    "permalink": "/projects/medisync/",
+    "contents": "Centralized SaaS doctor directory, wildcard sub-domain routing, interactive DFD/UML/SRS studio, and smart digital prescription ecosystem (CSE-308). JavaScript PHP 8.x MySQL SVG Engine SaaS Project Overview MediSync is a comprehensive web-based SaaS healthcare platform and engineering deliverables studio built for CSE-308 Green University of Bangladesh, Group 6 . It bridges the gap between patients and doctors through a centralized directory, custom doctor sub-domains drname.medisync.com , assistant queue delegation, and a Smart Digital Prescription Generator with print-ready PDF output. Key Features Deliverables & Poster Studio: Interactive Canva/Google-Docs style 36×48 in poster editor, Slides & PPTX exporter pptxgen , and HD PNG/SVG export. Interactive Diagram Engines: Built-in DFD Level 0, Level 1, Level 2 & Balancing , SDLC Workflow , CRC Cards , and UML Architecture SVG generators with multiple clinical themes. UI/UX Prototype Simulator: Live interactive simulation of the Patient Discovery Portal , Doctor Smart Digital Rx Panel , and Assistant Scoped Queue . Wildcard Sub-Domain SaaS Design: PHP 8.x + MySQL 8.x architecture supporting isolated physician portals and WHO-aligned prescription privacy. Technical Stack Frontend & Studio: HTML5, CSS3, Vanilla JavaScript, Custom SVG/Poster/Slides/UML Engines, pptxgenjs Target Production Architecture: PHP 8.x, MySQL 8.x, Apache Wildcard DNS, TCPDF / DomPDF Links Live Studio: masrur-siam.github.io/MediSync https://masrur-siam.github.io/MediSync/ GitHub Repository: Masrur-Siam/MediSync https://github.com/Masrur-Siam/MediSync",
+    "section": "projects"
+  },
+  {
+    "title": "DhakaFlix — Built-In Streaming & Download Platform",
+    "permalink": "/projects/dhakaflix/",
+    "contents": "Netflix-style web catalog & built-in FFmpeg media streaming engine indexing 39,565+ titles across 17 categories with live MKV remuxing and subtitles. TypeScript React 19 Vite Tailwind CSS FFmpeg Project Overview DhakaFlix is a fast, lightweight Netflix-style web catalog and built-in FFmpeg media streaming engine built for DhakaFlix ISP media servers 172.16.50.7/10/12/14 . It indexes 39,565+ titles across 17 categories with sharded instant JSON loading and zero database overhead. Key Highlights Built-In FFmpeg Streaming Proxy scripts/media-proxy.mjs : Demuxes MKV/MP4 containers, probes tracks via ffprobe , converts AC3/EAC3/DTS/TrueHD audio to synced stereo AAC, and transcodes HEVC x265 10-bit into universal 8-bit H.264 /api/remux for in-browser playback. Multi-Source Subtitles: Progressive embedded MKV WebVTT extraction /api/subtitle-stream , FTP .srt / .vtt discovery, and automatic Bengali, English & Hindi online subtitle fetching. Full-Screen Touch & TV Player: Edge-to-edge viewport, pinch-to-zoom, 4 aspect ratio modes, swipe seek/volume/brightness, playback speed 0.25x–2.5x , and Auto-Play Next Episode. Auto-Sync Pipeline: Automated catalog sync npm run sync , Windows Task Scheduler & GitHub Actions Pages deployment keeping home.json and category shards updated. Technical Stack Frontend: TypeScript, React 19, Vite, Tailwind CSS v4, Lucide Icons Backend Proxy & Tooling: Node.js media-proxy.mjs , FFmpeg / FFprobe, GitHub Actions Links Live Catalog: masrur-siam.github.io/DhakaFlix https://masrur-siam.github.io/DhakaFlix/ GitHub Repository: Masrur-Siam/DhakaFlix https://github.com/Masrur-Siam/DhakaFlix",
+    "section": "projects"
+  },
+  {
+    "title": "DataLinkLab — Interactive Data Communication Simulator",
+    "permalink": "/projects/datalinklab/",
+    "contents": "Step-by-step animated visual simulator for Line Encoding, CRC Error Detection, Hamming Code Correction, Channel Noise, and IPv4 Subnetting. JavaScript HTML5 CSS3 Simulator Networking Project Overview DataLink Lab is an interactive, step-by-step animated tutorial simulator for Data Communication and Computer Networking concepts. Each module pairs live animated signal/bit visualizations side-by-side with synchronized line-by-line algorithm code execution. Interactive Modules 1. Line Encoding & Decoding line-encoding.html : Animated voltage waveform synthesis for NRZ-L , NRZ-I , and Manchester encoding. 2. Error Detection error-detection.html : Step-by-step CRC Modulo-2 XOR polynomial division and Even/Odd Parity checks. 3. Error Correction error-correction.html : Self-healing Hamming Code parity placement, syndrome bit calculation, and single-bit error recovery. 4. Channel Noise Simulation noise-simulation.html : Real-time Bit Error Rate BER simulation showing random bit flips in transit. 5. IPv4 Subnet Calculator ipv4-subnet.html : 32-bit binary & bitwise AND / NOT / OR walkthrough for Network, Broadcast, and Usable Host Ranges. Technical Stack Frontend: Vanilla JavaScript ES6+ , HTML5, CSS3 Dark/Light theme toggle, relative-path static deployment Links Live Simulator: masrur-siam.github.io/DataLinkLab https://masrur-siam.github.io/DataLinkLab/ GitHub Repository: Masrur-Siam/DataLinkLab https://github.com/Masrur-Siam/DataLinkLab",
+    "section": "projects"
+  },
+  {
+    "title": "StudyPulse — Offline-First Class Routine PWA",
+    "permalink": "/projects/studypulse/",
+    "contents": "Offline-first class routine and study schedule PWA with local Tesseract.js OCR, PDF.js parsing, structured JSON import, and automatic class reminders. PWA Tesseract.js PDF.js IndexedDB Project Overview StudyPulse is an offline-first class routine and study schedule Progressive Web App designed for university students. Users can upload a routine PDF or image, extract tables locally in the browser, review classes, or import structured JSON for 100% accuracy and automatic class notifications. Key Features Local OCR & PDF Processing: Table-first routine detection powered locally by Tesseract.js and PDF.js with zero server uploads. Structured JSON Import: Direct deterministic mapping for courseCode , courseName , section , day , room , startTime , and endTime . Automatic Class Reminders: 10-minute, 5-minute, and start-time notifications across daily and weekly schedules. Offline-First & Private: All routine data stays strictly on the device using IndexedDB / localStorage , supporting Android, iOS, and Desktop with Light, Dark, and System themes. Links Open StudyPulse App: Google Drive Release https://drive.google.com/file/d/1yf26KYQx5cChv2FHpw9Mrb0YNqStQBED/view?usp=sharing GitHub Repository: Masrur-Siam/StudyPulse https://github.com/Masrur-Siam/StudyPulse",
+    "section": "projects"
+  },
+  {
+    "title": "ShopMaster SaaS — Multi-Tenant Inventory & Sales",
+    "permalink": "/projects/shopmaster/",
+    "contents": "A multi-tenant inventory & sales management platform with isolated tenant data silos, real-time BI dashboards, and automated POS billing. PHP 8.x MySQL JavaScript ES6 SaaS Project Overview ShopMaster SaaS is a high-performance, web-based inventory and point-of-sale management system engineered for independent retail business owners. Each registered shop operates within an isolated multi-tenant data silo. Core Business Logic Multi-Tenant Architecture: Strict tenant data isolation with password-hashed authentication and session-based access control. Real-Time Business Intelligence: Instant dashboard metrics for Total Revenue , Inventory Volume , Sales Count , and automated Low Stock Alerts . Smart Stock & Billing: Real-time product search filtering, automated stock deduction on POS billing, and historical sales tracking. Technical Stack Backend: PHP 8.x, Session Management, Password Hashing Database: MySQL 8.0 shop_db.sql with relational indexing Frontend: HTML5, CSS3 Glassmorphic UI , JavaScript ES6 Links Live Demo: shopmaster.free.je http://shopmaster.free.je GitHub Repository: Masrur-Siam/shopmaster https://github.com/Masrur-Siam/shopmaster",
+    "section": "projects"
+  },
+  {
+    "title": "QShare — Privacy-First File Sharing SaaS",
+    "permalink": "/projects/qshare/",
+    "contents": "A secure, privacy-first ephemeral file sharing platform with an automated 5-minute self-destruction engine powered by Supabase Edge Functions. Next.js TypeScript Supabase Deno SaaS Project Overview QShare is a modern, privacy-centric file-sharing solution built for users who prioritize ephemeral data security. Uploaded files automatically expire and are permanently scrubbed after 5 minutes , ensuring zero residual data remains on storage servers. Key Highlights Automated Self-Destruction: Powered by Supabase Edge Functions Deno and pg_cron / pg_net scheduled jobs that scan and wipe expired files from both PostgreSQL and storage buckets. Seamless QR & P2P Support: Integrates qrcode.react and peerjs for instant cross-device mobile-to-desktop transfers without login friction. Zero-Footprint Security: Enforces private Supabase Storage buckets with unique folder IDs and Row Level Security RLS . Technical Stack Frontend: Next.js 16, React 19, TypeScript, Tailwind CSS v4, Lucide Icons Backend & Automation: Supabase PostgreSQL & Storage , Deno Edge Functions, pg_cron Deployment: Vercel qshare69.vercel.app Links Live App: qshare69.vercel.app https://qshare69.vercel.app GitHub Repository: Masrur-Siam/qshare https://github.com/Masrur-Siam/qshare",
+    "section": "projects"
+  },
+  {
+    "title": "CalcHubBD — 60+ Simple Calculator Pro Suite",
+    "permalink": "/projects/calchub/",
+    "contents": "An all-in-one calculation powerhouse featuring 60+ specialized financial, business, academic, and health tools tailored for Bangladesh & global users. HTML5 JavaScript Tailwind CSS 60+ Tools Project Overview CalcHubBD – Pro Suite consolidates over 60 specialized calculators into a single high-speed dashboard. Designed for students, business owners, marketers, and developers, it integrates localized Bangladeshi calculation logic alongside global standards. Categories & Core Features Basic & Math: Simple Calculator, Percentage, Ratio, Average, and Unit Converters. Financial & Business: Profit & Loss, Salary Calculator, Expense Tracker, ROI, VAT/Tax, Break-Even, and Margin Calculators. Academic & Health: GPA/CGPA, Scientific Math, Geometry, BMI, Calorie Counter, and Date/Time Tools. Smart Global Search: Instant filtering across all 60+ tools with responsive mobile/desktop UI. Links Live Web App: calculator60.vercel.app https://calculator60.vercel.app/ Android / Drive Build: Google Drive Release https://drive.google.com/file/d/1oJ015oQcueudZWfVHqNQVTDeCe-mY37h/view?usp=sharing GitHub Repository: Masrur-Siam/60-Plus-Calculator-Simple https://github.com/Masrur-Siam/60-Plus-Calculator-Simple",
+    "section": "projects"
+  },
+  {
+    "title": "ViralPulse AI Studio — Viral Shorts & Clipper",
+    "permalink": "/projects/viralpulse-ai-studio/",
+    "contents": "AI-powered desktop & Docker studio transforming long-form videos and Twitch/Kick/YouTube streams into 9:16 vertical viral shorts with offline Sherpa-ONNX STT. Python AI / LLM Sherpa-ONNX FFmpeg Docker Project Overview ViralPulse AI Studio is an all-in-one, privacy-first desktop and self-hostable application that automatically transforms long-form videos YouTube, podcasts, lectures and live streams Twitch, Kick, YouTube Live into 1080×1920 9:16 vertical viral shorts ready for TikTok, YouTube Shorts, and Instagram Reels. Key Features Audience Retention Heatmap AI: Analyzes YouTube \"Most Replayed\" retention peaks to clip the highest-impact moments. Live Stream Chat Pressure Tracking: Monitors Twitch, Kick, and YouTube Live chat velocity spikes to capture viral highlights in real time. 100% Free Offline Speech Recognition: Runs locally with Sherpa-ONNX Parakeet STT models—no cloud transcription fees. Word-by-Word Animated Captions: Synchronized Bounce , Hype , and Clean caption styles with custom fonts and dynamic big text SEO hooks. Multi-Provider AI & Cross-Platform: Supports Google Gemini, OpenAI, Anthropic Claude, Groq, and local Ollama, plus standalone Windows .exe , macOS, Linux, and Docker GPU/CPU deployments. Caption Style Previews ViralPulse Bounce Caption Style /images/projects/viralpulse-bounce.jpg ViralPulse Clean Caption Style /images/projects/viralpulse-clean.jpg Links GitHub Repository: Masrur-Siam/ViralPulse-AI-Studio https://github.com/Masrur-Siam/ViralPulse-AI-Studio",
+    "section": "projects"
+  },
+  {
+    "title": "Flag Battle Arena — 3D Spectator Physics Game",
+    "permalink": "/projects/flag-battle-arena/",
+    "contents": "100% offline 3D spectator physics simulation game built with Three.js, Web Audio API synthesizer, 12 mini-games, 70+ nation flags, PWA & Capacitor Android support. JavaScript Three.js Web Audio PWA Capacitor Project Overview Flag Battle Arena is a complete 3D WebGL spectator physics simulation built with HTML5, CSS3, Vanilla JavaScript ES6+ , and Three.js . Designed as a 100% offline-capable PWA and packaged for native Android via Capacitor , AI-controlled country flags battle autonomously across 12 distinct arenas. Game Highlights 12 Competition Modes: Sumo Battle, Obstacle Race, Last Flag Standing, Tug of War, Rising Lava, Bowling Challenge, Jump Challenge, Downhill Race, Glass Bridge, Spin Battle, Tower Climb, and Football Battle. Autonomous Multi-Personality AI: Aggressive, Defensive, Balanced, and Unpredictable AI agents powered by a custom 3D rigid-body physics engine. Procedural Audio & Cinematic Camera: Zero-asset Web Audio API synthesizer whistles, impacts, cheers, sirens + Auto, Wide, Close-up, Top, Follow Leader, and 0.25× Slow-Motion cameras. Tournament Engine: Single-elimination brackets for 4 to 64 nations across 70+ procedurally textured 3D country flags with persistent LocalStorage Hall of Fame. App Icon Flag Battle Arena Icon /images/projects/flag-battle-icon.png Links Play Live: masrur-siam.github.io/Flag-Battle-Arena https://masrur-siam.github.io/Flag-Battle-Arena/ GitHub Repository: Masrur-Siam/Flag-Battle-Arena https://github.com/Masrur-Siam/Flag-Battle-Arena",
+    "section": "projects"
+  },
+  {
+    "title": "FShare — Instant P2P WebRTC File Transfer",
+    "permalink": "/projects/fshare/",
+    "contents": "Browser-to-browser peer-to-peer file transfer app powered by WebRTC (PeerJS) with zero server storage, 6-digit passcodes, and QR pairing. WebRTC PeerJS Tailwind CSS JavaScript Project Overview FSHARE is an ultra-fast, browser-to-browser peer-to-peer file sharing application built using WebRTC PeerJS . Files stream directly between devices without ever touching a central database or cloud storage bucket. Key Features Zero Database & Unlimited File Sizes: Direct browser-to-browser streaming with 256 KB chunked WebRTC data channels. 6-Digit Secure Passcode & QR Pairing: Generates a unique 6-digit access code and high-contrast QR code QRCode.js for instant pairing across mobile and desktop. Dark Glassmorphic UI: Built with Tailwind CSS, Orbitron & Plus Jakarta Sans typography, and Lucide Icons. Links Live App: masrur-siam.github.io/fshare https://masrur-siam.github.io/fshare GitHub Repository: Masrur-Siam/fshare https://github.com/Masrur-Siam/fshare",
+    "section": "projects"
+  },
+  {
+    "title": "TypeFlow Studio Pro — Chrome Auto-Typer Extension",
+    "permalink": "/projects/typeflow-extension/",
+    "contents": "Manifest V3 Chrome Extension for smart character-by-character auto-typing into web inputs with configurable duration and floating widget controls. JavaScript Chrome Extension Manifest V3 Project Overview TypeFlow Studio Pro is a lightweight Chrome Extension Manifest V3 that brings smart, paced, character-by-character auto-typing directly into web browsers with an optional floating on-screen controller widget. Key Features Manifest V3 Architecture: Clean separation of popup.html / popup.js , background.js , and content.js running across <all_urls . Duration & Floating Widget Controls: Configure minutes/seconds pacing, toggle the floating widget, trigger with Ctrl + Shift + V , and pause anytime with ESC . Links GitHub Repository: Masrur-Siam/typeflow-extension https://github.com/Masrur-Siam/typeflow-extension",
+    "section": "projects"
+  },
+  {
+    "title": "TypeFlow Desktop Pro — Cross-Platform Auto-Typer",
+    "permalink": "/projects/typeflow-desktop/",
+    "contents": "Cross-platform Python auto-typer desktop application simulating natural human typing with smart duration control, global hotkeys, ESC pause/resume, and standalone executables. Python CustomTkinter PyAutoGUI pynput Project Overview TypeFlow Desktop Pro is a modern, cross-platform desktop application built with Python and CustomTkinter to simulate natural human typing across any code editor, document processor, or browser. It ships with standalone zero-setup executables for Windows, macOS, and Linux . Key Features Smart Duration Control: Set target minutes and seconds so typing paces evenly to finish inside your timeframe. Conflict-Free Global Hotkeys: Start/Resume via Alt + Shift + X or Ctrl + Alt + K without OS clipboard collisions. Smart Pause & Resume: Press ESC anytime to pause and resume from the exact character index later. Live Progress & Auto-Clear: Real-time 0%–100% progress tracking and automatic input field reset on completion. Technical Stack Language & GUI: Python, customtkinter Input Automation: pyautogui , pyperclip , pynput Links Latest Releases: TypeFlow-Desktop Releases https://github.com/Masrur-Siam/TypeFlow-Desktop/releases/latest GitHub Repository: Masrur-Siam/TypeFlow-Desktop https://github.com/Masrur-Siam/TypeFlow-Desktop",
+    "section": "projects"
+  },
+  {
+    "title": "Bangladesh Smart-Logistics Network Optimizer",
+    "permalink": "/projects/bangladesh-logistics-optimizer/",
+    "contents": "C-based shortest-path logistics & supply chain route optimizer across 10 major cities in Bangladesh using Dijkstra's Algorithm with vehicle time & fuel cost estimation. C Dijkstra's Algorithm Adjacency Matrix CSE208 Project Overview Bangladesh Smart-Logistics Network Optimizer v3.2 is a C-based navigation and supply chain optimization system CSE208 Algorithms Project designed to compute the shortest route, travel duration, and fuel cost between 10 major cities in Bangladesh using Dijkstra's Algorithm . Key Features Shortest Pathfinding $O V^2 $ : Adjacency matrix graph representation with full path reconstruction e.g., Dhaka - Cumilla - Chattogram . Multi-Vehicle Logistics Estimation: Delivery Van: 40 km/h | 12 TK/km Heavy Truck: 30 km/h | 25 TK/km Express Bike: 60 km/h | 5 TK/km Robust Input Validation & Tabular Reporting: Prevents crashes on non-numeric input and prints formatted distance, time, cost, and route tables. Links GitHub Repository: Masrur-Siam/Bangladesh-Smart-Logistics-Network-Optimizer-ALGORITHM-project https://github.com/Masrur-Siam/Bangladesh-Smart-Logistics-Network-Optimizer-ALGORITHM-project",
+    "section": "projects"
+  },
+  {
+    "title": "ClientReq — Online Service Requirement Portal",
+    "permalink": "/still-working/clientreq/",
+    "contents": "Bilingual (Bengali & English) 6-step interactive client onboarding and service requirement brief portal built with Tailwind CSS. HTML5 Tailwind CSS JavaScript Bilingual UI Project Overview ClientReq is a mobile-first, bilingual Bengali & English 6-step client requirement intake portal designed for freelance software, web, e-commerce, mobile app, and digital marketing agencies. Key Features Dynamic 6-Step Wizard: Guides clients through Service Selection, Identity, Product/Scope Details, Payment Preferences bKash, COD, Gateways , Delivery Logistics, and Final Brief Submission. Bilingual UX: Clean typography with Hind Siliguri for Bengali and Inter for English, live completion percentage badge, and instant form state reset. Zero-Backend Portability: Single-file responsive HTML architecture styled with Tailwind CSS. Links GitHub Repository: Masrur-Siam/ClientReq https://github.com/Masrur-Siam/ClientReq",
+    "section": "still-working"
+  },
+  {
+    "title": "MediSync DFD Studio — Level 0 & Level 1 Diagrams",
+    "permalink": "/still-working/medisync-dfd-studio/",
+    "contents": "Interactive React, TypeScript & Vite studio for inspecting, validating, and exporting MediSync Level 0 Context and Level 1 Data Flow Diagrams with Balancing Matrix. TypeScript React 19 Vite Tailwind CSS SVG Project Overview MediSync DFD Studio is a specialized TypeScript + React + Vite engineering tool built to model, inspect, and export Level 0 Context Diagrams , Level 1 Data Flow Diagrams , and a DFD Balancing Matrix for the MediSync Live Chamber Smart Prescription Hub. Key Features Interactive Diagram Canvas & Inspector: Inspect individual processes, external entities, data stores, and data flow arrows in real time. Balancing Matrix Validator: Verifies consistency between Level 0 context inputs/outputs and decomposed Level 1 processes. Live SVG Source Generator: Generates clean, exportable SVG vector markup for technical reports and academic proposals. Generated Diagrams MediSync Level 0 Context Diagram /images/projects/medisync-dfd-l0.png MediSync Outline Preview /images/projects/medisync-dfd-play.png Links GitHub Repository: Masrur-Siam/Medisync-level-one-and-two https://github.com/Masrur-Siam/Medisync-level-one-and-two",
+    "section": "still-working"
+  },
+  {
+    "title": "ATS CV Builder & Resume Web Template",
+    "permalink": "/still-working/esha-cv-template/",
+    "contents": "Interactive ATS-friendly live CV builder and print-ready PDF resume template with real-time editing, presets, and ATS check panel. HTML5 CSS3 JavaScript ATS Resume Project Overview ATS CV Builder Esha_CV_Template is a responsive web-based resume builder and ATS-friendly CV template deployed on Netlify. Users can customize personal details, content sections, layout options, run ATS checks, and export a clean PDF directly from the browser. Key Features Split Live Editor & Preview: Instant real-time synchronization between form inputs and an A4 ATS-structured CV preview. ATS Check & Presets: Built-in role presets, layout customization, and JSON data import/export. 1-Click PDF Download: Print-optimized stylesheet for crisp vector PDF output. Links Live App: esha-cv.netlify.app https://esha-cv.netlify.app GitHub Repository: Masrur-Siam/Esha_CV_Template https://github.com/Masrur-Siam/Esha_CV_Template",
+    "section": "still-working"
+  },
+  {
+    "title": "ProStore — Digital Subscriptions Storefront",
+    "permalink": "/still-working/prostore/",
+    "contents": "University Web Programming e-commerce demo storefront for digital subscriptions and pro apps with interactive cart and order summary. HTML5 CSS3 JavaScript E-Commerce Project Overview ProStore is a frontend e-commerce web application built for a University Web Programming course. It showcases digital subscription products such as streaming, AI, and design suites with dynamic cart state, BDT ৳ pricing, and an interactive checkout form without requiring a backend database. Key Features Product Catalog Grid: Clean dark-themed cards displaying subscription plans, durations, and pricing. Dynamic Cart & Order Panel: Live cart item counter, automatic total calculation, and client-side order checkout validation. Links Live Storefront: masrur-siam.github.io/ProStore-for-WEB-Programing-Project https://masrur-siam.github.io/ProStore-for-WEB-Programing-Project/ GitHub Repository: Masrur-Siam/ProStore-for-WEB-Programing-Project https://github.com/Masrur-Siam/ProStore-for-WEB-Programing-Project",
+    "section": "still-working"
+  },
+  {
+    "title": "Hoshi no Tani — Procedural Web Experience",
+    "permalink": "/still-working/hoshi-no-tani-game/",
+    "contents": "Customized interactive procedural web game experience ('The Valley of Stars') generated purely by code without external textures or audio recordings. HTML5 JavaScript CSS3 Procedural Project Overview Hoshi-no-Tani The Valley of Stars is an atmospheric interactive web experience customized and adapted for learning and personal development. Every blade, stone, cloud, and musical note in the scene is procedurally generated by code without external texture files or pre-recorded audio. Key Highlights Pure Code-Generated World: Procedural landscape rendering and interactive audio synthesis inside a single-page web app. Attribution & Learning Customization: Modified and enhanced from reference implementation with clear attribution in the repository documentation. Links Play Live: masrur-siam.github.io/hoshi-no-tani-game https://masrur-siam.github.io/hoshi-no-tani-game/ GitHub Repository: Masrur-Siam/hoshi-no-tani-game https://github.com/Masrur-Siam/hoshi-no-tani-game",
+    "section": "still-working"
+  },
+  {
+    "title": "Developer Portfolio & Interactive Resume",
+    "permalink": "/still-working/portfolio-site/",
+    "contents": "Personal Hugo developer portfolio, Fuse.js instant search, complete GitHub project showcase, and A4 print-ready vector PDF resume system deployed on GitHub Pages. Hugo HTML5 Bootstrap 5 GitHub Pages Project Overview Masrur-Siam.github.io is my personal software engineering portfolio, GitHub project showcase, and interactive vector-PDF resume site built with Hugo and automatically deployed to GitHub Pages via GitHub Actions. Key Features Full GitHub Portfolio Showcase: Categorized project directory with live previews, technology badges, repository links, and detailed architecture pages. Custom A4 Vector PDF Resume /resume : Fixed-scale A4 resume layout with native print-to-PDF export and selectable text. Instant Client-Side Search: Powered by Hugo JSON output index.json and Fuse.js modal search / shortcut . Links Live Portfolio: masrur-siam.github.io https://masrur-siam.github.io GitHub Repository: Masrur-Siam/Masrur-Siam.github.io https://github.com/Masrur-Siam/Masrur-Siam.github.io",
+    "section": "still-working"
+  },
+  {
+    "title": "CardGen — Cyberpunk 2077 QA Card Validator",
+    "permalink": "/still-working/cardgen/",
+    "contents": "Cyberpunk 2077 themed synthetic credit card generator & Luhn (Mod 10) validator built for software QA & educational testing with iOS 18 glassmorphism UI. HTML5 CSS3 JavaScript Luhn Algorithm Project Overview CardGen is a futuristic Cyberpunk 2077 themed synthetic credit card generator and validator built strictly for Educational, QA Testing, and Software Development purposes. It generates algorithmically valid test numbers using the Luhn Algorithm carrying zero real monetary value . Key Features Luhn Algorithm Mod 10 Check : Generates valid test card syntax across Visa, Mastercard, American Express, and Discover. Cyberpunk 2077 & iOS 18 Glassmorphism UI: Neon fcee0a / 00f0ff / ff0055 styling, clip-path cut-out cards, one-click Clipboard copy buttons, and dynamic disclaimer watermarks. Links Live App: card-gen-pi.vercel.app https://card-gen-pi.vercel.app GitHub Repository: Masrur-Siam/CardGen https://github.com/Masrur-Siam/CardGen",
+    "section": "still-working"
+  },
+  {
+    "title": "University Join Lab — Relational SQL & Aggregations",
+    "permalink": "/still-working/university-join-lab/",
+    "contents": "Normalized 4-table MySQL university schema demonstrating INNER/LEFT JOINs, GROUP BY/HAVING aggregations, and Top-3 academic performance ranking. MySQL Relational JOINs phpMyAdmin DBMS Lab Project Overview University Join Lab university_join_lab implements a normalized relational university database in MySQL across four interconnected tables DEPARTMENT , STUDENT , COURSE , and ENROLLMENT to practice multi-table joins and analytical queries. Key SQL Operations Relational Joins: INNER JOIN transcript generation and LEFT JOIN detection of courses with zero enrollments. Aggregations & Filtering: COUNT , AVG , MAX , MIN , GROUP BY with HAVING , LIKE pattern matching, and Top-3 student ranking by average marks. Database Output Preview University Join Lab Student Records /images/projects/university-join-students.jpg Links GitHub Repository: Masrur-Siam/Create-database-university_join_lab-Lab-report03 https://github.com/Masrur-Siam/Create-database-university_join_lab-Lab-report03",
+    "section": "still-working"
+  },
+  {
+    "title": "Library Query Lab — MySQL Schema & Constraints",
+    "permalink": "/still-working/library-query-lab/",
+    "contents": "MySQL library management database implementing MEMBER, BOOK, and BORROW tables with integrity constraints, ENUM statuses, and analytical queries. MySQL SQL Constraints phpMyAdmin DBMS Lab Project Overview Library Query Lab library_query_lab is a MySQL relational database project managing library members, books, and borrowing records with Bangladeshi context sample datasets. Key Implementations Integrity Constraints: PRIMARY KEY , FOREIGN KEY , NOT NULL , UNIQUE , CHECK , DEFAULT , and ENUM availability status. Querying & Reporting: SELECT , DISTINCT , LIMIT , WHERE , LIKE , BETWEEN , IN , GROUP BY , and ORDER BY analytical queries. Database Output Preview Library Member Records /images/projects/library-query-members.jpg Links GitHub Repository: Masrur-Siam/database-library_query_lab https://github.com/Masrur-Siam/database-library_query_lab",
+    "section": "still-working"
+  },
+  {
+    "title": "Faculty Trigger Lab — MySQL Active Triggers",
+    "permalink": "/still-working/faculty-trigger-lab/",
+    "contents": "MySQL active database project implementing BEFORE UPDATE and AFTER UPDATE triggers to automate faculty salary increments and maintain audit logs. MySQL SQL Triggers Audit Log DBMS Lab Project Overview Faculty Trigger Lab faculty_trigger_lab demonstrates active database programming in MySQL using automated triggers to enforce faculty salary increment business logic and maintain an immutable audit trail. Trigger & Schema Architecture EMPLOYEE & SALARY_LOG Tables: Tracks faculty tenure, publication counts, and historical salary updates with timestamps and notes. BEFORE UPDATE trg_calculate_increment : Automatically applies 20% duration 1 yr & publications 4 , 10% 2–3 publications , 5% 1 publication , or 0% increments before disk write. AFTER UPDATE trg_log_salary_change : Captures old/new salary values into SALARY_LOG for compliance auditing. Execution Screenshots Faculty Salary Audit Log /images/projects/faculty-trigger-log.jpg Links GitHub Repository: Masrur-Siam/Create-database-faculty_trigger_lab-Lab-report04 https://github.com/Masrur-Siam/Create-database-faculty_trigger_lab-Lab-report04",
+    "section": "still-working"
+  },
+  {
+    "title": "CSE210 DBMS Lab — Constraints & ERD Implementation",
+    "permalink": "/still-working/database-bd-clp/",
+    "contents": "MySQL Entity Relationship Diagram (ERD) implementation for CSE210 with COUNTRY, DEPARTMENT, EMPLOYEE, and FOLDER tables enforcing PK, FK, CHECK, UNIQUE, and ENUM constraints. MySQL ERD SQL Constraints CSE210 Project Overview CSE210 DBMS Lab LabPerformance04 / Database-BD-clp implements an Entity Relationship Diagram ERD in MySQL for the Database Management Systems course at Green University of Bangladesh . Schema & Constraints 4 Relational Entities: COUNTRY , DEPARTMENT , EMPLOYEE , and FOLDER . Data Integrity Rules: Primary & Foreign Keys, UNIQUE country names, CHECK constraints for valid employee ID ranges, ENUM department status Active / Inactive , and NOT NULL enforcement. Links GitHub Repository: Masrur-Siam/Database-BD-clp https://github.com/Masrur-Siam/Database-BD-clp",
+    "section": "still-working"
+  },
+  {
+    "title": "Resume / CV — Masrur Hossain Siam",
+    "permalink": "/resume/",
+    "contents": "Full Stack Developer SaaS AI Systems MediSync DhakaFlix QShare ShopMaster ViralPulse CalcHubBD StudyPulse Flag Battle Arena FShare DataLinkLab TypeFlow Logistics Optimizer",
+    "section": "resume"
+  },
+  {
+    "title": "Contact Me",
+    "permalink": "/contact/",
+    "contents": "seaimmolla@gmail.com +8801812497901 Narayanganj Bangladesh GitHub LinkedIn",
+    "section": "contact"
+  }
+]

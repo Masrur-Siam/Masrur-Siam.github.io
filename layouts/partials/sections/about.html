@@ -1,0 +1,81 @@
+{{ if .Site.Params.about.enable | default false }}
+{{- $about := .Site.Language.Params.about | default .Site.Params.about -}}
+<section id="about" class="py-5">
+    <div class="container bg-transparent">
+        <h3 class="text-center bg-transparent mb-4">{{ $about.title | default (i18n "about") }}</h3>
+        <div class="row justify-content-center px-2 px-md-3">
+            <div class="col-lg-10">
+                <div class="profile-info-card reveal-item">
+                    <div class="row align-items-center g-4">
+                        {{ if .Site.Params.about.image }}
+                        <div class="col-md-4 text-center">
+                            <img src="{{ .Site.Params.about.image }}" class="img-thumbnail rounded-circle" style="width: 190px; height: 190px; object-fit: cover;" alt="{{ .Site.Params.title }} profile picture">
+                        </div>
+                        {{ end }}
+                        <div class="col-md-8 content">
+                            <p>{{ $about.content | markdownify }}</p>
+                            <div class="profile-meta-grid">
+                                <div class="profile-meta-item">
+                                    <strong>Full Name</strong>
+                                    Masrur Hossain Siam
+                                </div>
+                                <div class="profile-meta-item">
+                                    <strong>Business / Agency</strong>
+                                    Founder @ <a href="https://omnitech.bond/" target="_blank" rel="noopener">OmniTech.bond</a>
+                                </div>
+                                <div class="profile-meta-item">
+                                    <strong>Education</strong>
+                                    B.Sc. in CSE, Green University of Bangladesh
+                                </div>
+                                <div class="profile-meta-item">
+                                    <strong>Location</strong>
+                                    Narayanganj, Bangladesh
+                                </div>
+                                <div class="profile-meta-item">
+                                    <strong>Email &amp; WhatsApp</strong>
+                                    <a href="mailto:seaimmolla@gmail.com">seaimmolla@gmail.com</a> · <a href="https://wa.me/8801812497901" target="_blank" rel="noopener">+8801812497901</a>
+                                </div>
+                                <div class="profile-meta-item">
+                                    <strong>GitHub &amp; LinkedIn</strong>
+                                    <a href="https://github.com/Masrur-Siam" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/masrur-siam" target="_blank" rel="noopener">LinkedIn</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {{ if .Site.Params.about.skills.enable }}
+                    <div class="mt-4 pt-3 border-top" style="border-color: rgba(148,163,184,0.2) !important;">
+                        <h6 class="mb-3">{{ $about.skills.title | default .Site.Params.about.skills.title }}</h6>
+                        <div>
+                            {{ range .Site.Params.about.skills.items }}
+                            <span class="skill-pill">{{ . }}</span>
+                            {{ end }}
+                        </div>
+                    </div>
+                    {{ end }}
+
+                    <div class="mt-4 pt-3 border-top" style="border-color: rgba(148,163,184,0.2) !important;">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-8">
+                                <span class="badge project-cat-badge mb-2">My Business &amp; Digital Agency</span>
+                                <h5 class="mb-2">OmniTech.bond — Full-Stack Web, Android &amp; AI Solutions</h5>
+                                <p class="mb-2">Founded <strong>OmniTech.bond</strong> to help businesses worldwide launch E-Commerce stores, Smart QR Food Ordering systems, Booking engines, Portfolio/Brand hubs, AI Chatbots (WhatsApp &amp; Facebook), Android apps, and instant-delivery digital products.</p>
+                                <div class="d-flex flex-wrap gap-2 mt-2">
+                                    <a href="https://omnitech.bond/" target="_blank" rel="noopener" class="btn btn-sm btn-primary-custom">Visit OmniTech.bond →</a>
+                                    <a href="https://omnitech.bond/store" target="_blank" rel="noopener" class="btn btn-sm btn-outline-themed">Store Demo</a>
+                                    <a href="https://omnitech.bond/food" target="_blank" rel="noopener" class="btn btn-sm btn-outline-themed">Food Ordering Demo</a>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center">
+                                <a href="https://omnitech.bond/" target="_blank" rel="noopener">
+                                    <img src="/images/projects/omnitech-thumb.png" alt="OmniTech.bond Preview" class="img-fluid rounded" style="border: 1px solid rgba(148,163,184,0.25);">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{{ end }}

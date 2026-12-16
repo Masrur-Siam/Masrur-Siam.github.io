@@ -1,0 +1,64 @@
+{{ if .Site.Params.projects.enable | default false }}
+{{- $projects := .Site.Language.Params.projects | default .Site.Params.projects -}}
+<section id="projects" class="py-5">
+    <div class="container">
+        <h3 class="text-center">{{ $projects.title | default .Site.Params.projects.title | default (i18n "projects") }}</h3>
+        <p class="text-center text-muted mb-4">
+            Production-ready &amp; CV-worthy software projects from <a href="https://github.com/Masrur-Siam" target="_blank">github.com/Masrur-Siam</a>
+        </p>
+        <div class="row justify-content-center px-2 px-md-4">
+            {{ range ( where .Site.RegularPages "Type" "projects" ).ByDate.Reverse }}
+            {{ if .Params.showInHome | default true }}
+            <div class="col-lg-4 col-md-6 my-3 reveal-item">
+                <div class="card my-3 h-100" title="{{ .Title }}">
+                    <div class="card-head">
+                        <a href="{{ .RelPermalink }}">
+                            <img class="card-img-top project-card-img" src="{{ .Params.image }}" alt="{{ .Title }}" loading="lazy">
+                        </a>
+                    </div>
+                    <div class="card-body bg-transparent p-3">
+                        <div class="pb-2 bg-transparent">
+                            {{ range first 4 .Params.badges }}
+                            <span class="badge badge-secondary">{{ . }}</span>
+                            {{ end }}
+                        </div>
+                        <h5 class="card-title bg-transparent">{{ .Title | truncate 55 }}</h5>
+                        <div class="card-text bg-transparent secondary-font">
+                            {{ with .Description }}{{ . | truncate 115 }}{{ else }}{{ .Summary | plainify | truncate 115 }}{{ end }}
+                        </div>
+                    </div>
+                    <div class="card-footer py-3 d-flex align-items-center justify-content-between">
+                        <div>
+                            {{ with .Params.repo_link }}
+                            <span class="m-1 mx-2">
+                                <a href="{{ . }}" target="_blank" rel="noopener" title="GitHub Repository">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </span>
+                            {{ end }}
+                            {{ with .Params.external_link }}
+                            <span class="m-1 mx-2">
+                                <a href="{{ . }}" target="_blank" rel="noopener" title="Live Preview">
+                                    <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </span>
+                            {{ end }}
+                        </div>
+                        <span class="float-end">
+                            <a class="btn btn-sm" href="{{ .RelPermalink }}">
+                                Know more
+                            </a>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {{ end }}
+            {{ end }}
+        </div>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+            <a href="/projects" class="btn btn-primary-custom">All Complete Projects →</a>
+            <a href="/still-working" class="btn btn-outline-themed">Still Working &amp; Lab Archive ({{ len (where .Site.RegularPages "Type" "still-working") }}) →</a>
+        </div>
+    </div>
+</section>
+{{ end }}

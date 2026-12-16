@@ -2,380 +2,470 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=850, initial-scale=0.45, maximum-scale=2.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ .Title }} - {{ .Site.Title }}</title>
   <style>
-    /* Global Reset & Selection Force */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    html, body, .a4-page, div, p, span, li, b, h1, h2, h3 {
-      -webkit-user-select: text !important;
-      -moz-user-select: text !important;
-      -ms-user-select: text !important;
-      user-select: text !important;
-    }
 
     body {
-      background-color: #f1f5f9;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      color: #1a1a1a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 30px 10px;
-      overflow-x: auto; /* Ensures smooth horizontal scroll on small screens without shrinking A4 */
+      background-color: #e2e8f0;
+      font-family: Arial, Helvetica, 'Segoe UI', sans-serif;
+      color: #111827;
+      line-height: 1.45;
+      padding: 24px 12px 48px 12px;
     }
 
-    /* Download Button */
-    .pdf-download-bar {
-      text-align: center;
-      margin-bottom: 25px;
-      width: 100%;
+    a { color: #1d4ed8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .action-bar {
+      max-width: 820px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .download-btn {
-      background-color: #2563eb;
+
+    .action-btn {
+      background-color: #0f172a;
       color: #ffffff;
       border: none;
-      padding: 13px 30px;
-      font-size: 1.05rem;
+      padding: 10px 18px;
+      font-size: 14px;
       font-weight: 600;
       border-radius: 6px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      transition: background 0.2s;
+      gap: 6px;
     }
-    .download-btn:hover { background-color: #1d4ed8; }
+    .action-btn:hover { background-color: #1e293b; text-decoration: none; }
+    .action-btn.primary { background-color: #2563eb; }
+    .action-btn.primary:hover { background-color: #1d4ed8; }
 
-    /* PDF Content Container - Locked Fixed Width for Desktop & Mobile */
-    #resume-container {
-      width: 820px !important;
-      min-width: 820px !important;
-      margin: 0 auto;
-    }
-
-    /* A4 Card Styling (Forced Fixed A4 Scale) */
-    .a4-page {
-      background: #ffffff;
-      width: 820px !important;
-      min-width: 820px !important;
-      min-height: 1100px;
-      padding: 50px 55px;
-      margin-bottom: 35px;
-      box-shadow: 0 6px 22px rgba(0,0,0,0.12);
+    .ats-note {
+      max-width: 820px;
+      margin: 0 auto 16px auto;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 10px 14px;
       border-radius: 6px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      font-size: 13px;
+      text-align: center;
     }
 
-    .page-content {
-      flex-grow: 1;
+    /* Strictly single-column linear layout for 100% ATS & CV-reader accuracy */
+    main#ats-resume {
+      background: #ffffff;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 48px;
+      border-radius: 4px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
     }
 
-    /* Header */
-    .page-header {
-      border-bottom: 2.5px solid #2563eb;
-      padding-bottom: 14px;
-      margin-bottom: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    header.resume-header {
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .header-left h1 {
-      font-size: 27px;
+
+    header.resume-header h1 {
+      font-size: 24px;
       font-weight: 700;
       color: #0f172a;
+      letter-spacing: 0.4px;
       margin-bottom: 4px;
-      letter-spacing: 0.5px;
     }
-    .header-left .title-sub {
+
+    .headline {
+      font-size: 14px;
       font-weight: 600;
-      color: #2563eb;
-      font-size: 14.5px;
+      color: #1d4ed8;
       margin-bottom: 6px;
     }
-    .contact-bar {
-      font-size: 13px;
-      color: #475569;
-      line-height: 1.5;
-    }
-    .header-avatar {
-      width: 90px;
-      height: 90px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2.5px solid #2563eb;
+
+    .contact-line {
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.55;
     }
 
-    /* Section Headings */
-    .section-title {
-      font-size: 15.5px;
+    section.resume-section {
+      margin-top: 16px;
+    }
+
+    section.resume-section h2 {
+      font-size: 13.5px;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      border-bottom: 1.5px solid #cbd5e1;
-      padding-bottom: 4px;
-      margin-top: 22px;
-      margin-bottom: 12px;
       color: #1e3a8a;
-      font-weight: 700;
-    }
-    .item-title {
-      font-size: 14.8px;
-      font-weight: 600;
-      margin-top: 14px;
-      margin-bottom: 4px;
-      color: #0f172a;
-    }
-    
-    p, li {
-      font-size: 13.8px !important;
-      color: #334155;
-      line-height: 1.6 !important;
-    }
-    ul {
-      padding-left: 20px;
-      margin-top: 6px;
-      margin-bottom: 12px;
-    }
-    li {
-      margin-bottom: 5px;
-    }
-
-    /* Grid Layouts - Forced Side-by-Side Horizontal Columns */
-    .grid-2col {
-      display: flex !important;
-      flex-direction: row !important;
-      gap: 18px !important;
-      margin: 12px 0 !important;
-    }
-    .grid-col { flex: 1 !important; }
-    .grid-box {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 14px 16px;
-      border-radius: 6px;
-    }
-    .grid-box .box-title {
-      font-size: 14px;
-      color: #2563eb;
       border-bottom: 1px solid #cbd5e1;
-      padding-bottom: 4px;
-      font-weight: 600;
+      padding-bottom: 3px;
       margin-bottom: 8px;
     }
 
-    .page-footer-num {
-      text-align: right;
-      font-size: 11px;
-      color: #94a3b8;
-      margin-top: 15px;
-      padding-top: 10px;
+    p {
+      font-size: 12.5px;
+      color: #1f2937;
+      margin-bottom: 6px;
     }
 
-    /* Strict Print Rules for Native Selectable PDF */
+    .skills-list p {
+      margin-bottom: 4px;
+    }
+
+    .entry {
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .entry-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .entry-meta {
+      font-size: 12px;
+      color: #4b5563;
+      font-weight: 500;
+    }
+
+    .entry-tech {
+      font-size: 12px;
+      color: #374151;
+      margin-bottom: 3px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+
+    li {
+      font-size: 12.5px;
+      color: #1f2937;
+      margin-bottom: 3px;
+    }
+
+    @media (max-width: 640px) {
+      main#ats-resume {
+        padding: 22px 18px;
+      }
+      .entry-header {
+        flex-direction: column;
+      }
+    }
+
     @media print {
       @page {
         size: A4 portrait;
-        margin: 0;
+        margin: 13mm 15mm;
       }
       body {
         background: #ffffff !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-      .pdf-download-bar { display: none !important; }
-      .a4-page {
+      .action-bar,
+      .ats-note {
+        display: none !important;
+      }
+      main#ats-resume {
         box-shadow: none !important;
-        margin: 0 !important;
-        width: 210mm !important;
-        height: 297mm !important;
-        padding: 15mm 18mm !important;
-        page-break-after: always !important;
-        page-break-inside: avoid !important;
+        padding: 0 !important;
+        max-width: 100% !important;
         border-radius: 0 !important;
       }
-      .a4-page:last-child {
-        page-break-after: auto !important;
+      a {
+        color: #111827 !important;
+        text-decoration: none !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="pdf-download-bar">
-    <button onclick="downloadVectorPDF()" class="download-btn">📥 Download PDF Resume</button>
+  <div class="action-bar">
+    <a href="/" class="action-btn">Home</a>
+    <a href="/projects" class="action-btn">Projects (14)</a>
+    <a href="/still-working" class="action-btn">Still Working (11)</a>
+    <button type="button" onclick="downloadPlainText()" class="action-btn">Download ATS .txt</button>
+    <button type="button" onclick="downloadVectorPDF()" class="action-btn primary">Download ATS PDF</button>
   </div>
 
-  <div id="resume-container">
-    <!-- PAGE 1 -->
-    <div class="a4-page">
-      <div class="page-content">
-        <div class="page-header">
-          <div class="header-left">
-            <h1>MASRUR HOSSAIN SIAM</h1>
-            <div class="title-sub">Full Stack Developer | Software Engineer | SaaS & Mobile App Developer</div>
-            <div class="contact-bar">
-              📍 Narayanganj, BD &nbsp;|&nbsp; 📞 +8801812497901 &nbsp;|&nbsp; ✉️ seaimmolla@gmail.com<br>
-              🌐 <b>Portfolio:</b> masrur-siam.github.io &nbsp;|&nbsp; 🐙 <b>GitHub / LinkedIn:</b> Available on Portfolio
-            </div>
-          </div>
-          <img src="/images/avatar.jpg" alt="Masrur Siam" class="header-avatar" />
-        </div>
-
-        <div class="section-title">🎯 Professional Summary</div>
-        <p>Versatile, product-minded <b>Software Engineer</b> with hands-on experience in building full-stack web platforms, multi-tenant SaaS applications, and native Android applications. Proficient in designing end-to-end system architectures, building secure REST APIs, automated background tasks, and SQL databases. Highly skilled in leverage-based AI workflow automation, advanced prompt engineering, and UI/UX design.</p>
-
-        <div class="section-title">🛠️ Core Technical Skills</div>
-        <div class="grid-2col">
-          <div class="grid-col grid-box">
-            <div class="box-title">💻 Programming & Backend</div>
-            <ul>
-              <li><b>Languages:</b> Java, Kotlin, PHP 8.x, Python, JavaScript (ES6+), SQL</li>
-              <li><b>Backend/Cloud:</b> PostgreSQL, MySQL, Supabase (Auth, Storage, Edge Functions)</li>
-              <li><b>Architecture:</b> REST APIs, Multi-Tenant SaaS Systems, System Security</li>
-            </ul>
-          </div>
-          <div class="grid-col grid-box">
-            <div class="box-title">🌐 Frontend, Mobile & Automation</div>
-            <ul>
-              <li><b>Frontend:</b> React.js, Next.js, Tailwind CSS, HTML5, CSS3</li>
-              <li><b>Mobile:</b> Android Studio, Native Java/Kotlin, Foreground Services</li>
-              <li><b>AI/Automation:</b> Prompt Engineering, Deno Scripts, Cron Jobs</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="section-title">🚀 Featured Projects (Part 1)</div>
-        <div class="item-title">ShopMaster SaaS — Multi-Tenant Inventory & Sales Platform</div>
-        <ul>
-          <li>Designed and built a scalable multi-tenant inventory management system for retail and business operations.</li>
-          <li>Implemented strict multi-user data isolation, role-based access control (RBAC), and multi-level authentication mechanisms.</li>
-          <li>Engineered interactive real-time dashboards for profit metrics, sales velocity, and low-stock automated alerts.</li>
-          <li><b>Technologies:</b> Multi-Tenant Architecture, PHP, MySQL, Database Systems, Web Technologies.</li>
-        </ul>
-
-        <div class="item-title">QShare — Privacy-First File Sharing SaaS</div>
-        <ul>
-          <li>Developed a high-speed file transfer SaaS platform allowing seamless cross-device transfers without login overhead.</li>
-          <li>Programmed a self-destructing file transfer pipeline where uploaded assets automatically expire and wipe.</li>
-          <li>Built automated serverless cleanup workflows using <b>Supabase Edge Functions</b> and scheduled <b>Cron Jobs</b>.</li>
-          <li><b>Technologies:</b> Supabase, Edge Functions, Cron Jobs, Dynamic QR Code, JavaScript.</li>
-        </ul>
-      </div>
-
-      <div class="page-footer-num">Page 1 of 3</div>
-    </div>
-
-    <!-- PAGE 2 -->
-    <div class="a4-page">
-      <div class="page-content">
-        <div class="page-header">
-          <div class="header-left">
-            <h1>MASRUR HOSSAIN SIAM</h1>
-            <div class="title-sub">Full Stack Developer | Software Engineer | SaaS & Mobile App Developer</div>
-            <div class="contact-bar">📍 Narayanganj, BD &nbsp;|&nbsp; 📞 +8801812497901 &nbsp;|&nbsp; ✉️ seaimmolla@gmail.com &nbsp;|&nbsp; 🌐 masrur-siam.github.io</div>
-          </div>
-        </div>
-
-        <div class="section-title">🚀 Featured Projects (Continued)</div>
-        <div class="item-title">CalcHubBD / 60 Plus Calculator — Utility Platform Suite</div>
-        <ul>
-          <li>Architected a comprehensive suite of <b>60+ specialized calculation tools</b> catering to financial, academic, and business users.</li>
-          <li>Structured a responsive, card-based UI focused on clean navigation, low latency, and mobile compatibility.</li>
-          <li>Optimized platform workflows specifically for Bangladesh-focused use cases and localized calculations.</li>
-          <li><b>Technologies:</b> JavaScript (ES6+), HTML5, CSS3, Web & Android Integration.</li>
-        </ul>
-
-        <div class="item-title">StudyGuard Pro — Native Android Focus & Productivity App</div>
-        <ul>
-          <li>Developed a native Android application designed to enforce user focus and manage app usage limits.</li>
-          <li>Built utilizing Foreground Services and Accessibility Watchers in Android Studio for real-time app state tracking.</li>
-          <li><b>Technologies:</b> Java, Kotlin, Android SDK, Android Studio, Background Services.</li>
-        </ul>
-
-        <div class="section-title">💼 Professional Experience</div>
-        <div class="item-title">Independent Software Developer & Founder | Freelance</div>
-        <p><i>Jan 2024 – Present</i></p>
-        <ul>
-          <li>Direct all phases of software development—from initial client discovery and UI/UX design to backend development and cloud deployment.</li>
-          <li>Architect custom SaaS platforms, e-commerce solutions, and mobile applications using PHP/SQL engines and Supabase backends.</li>
-          <li>Apply advanced Prompt Engineering techniques and AI automation scripts to double development speed, debugging, and code generation.</li>
-          <li>Consult local small businesses on digitizing inventory systems and adopting cloud tools.</li>
-          <li>Deliver custom branding, graphic asset design, and web interfaces alongside backend code integration.</li>
-        </ul>
-      </div>
-
-      <div class="page-footer-num">Page 2 of 3</div>
-    </div>
-
-    <!-- PAGE 3 -->
-    <div class="a4-page">
-      <div class="page-content">
-        <div class="page-header">
-          <div class="header-left">
-            <h1>MASRUR HOSSAIN SIAM</h1>
-            <div class="title-sub">Full Stack Developer | Software Engineer | SaaS & Mobile App Developer</div>
-            <div class="contact-bar">📍 Narayanganj, BD &nbsp;|&nbsp; 📞 +8801812497901 &nbsp;|&nbsp; ✉️ seaimmolla@gmail.com &nbsp;|&nbsp; 🌐 masrur-siam.github.io</div>
-          </div>
-        </div>
-
-        <div class="grid-2col">
-          <div class="grid-col">
-            <div class="section-title">🎓 Education</div>
-            <ul>
-              <li><b>B.Sc. in Computer Science & Engineering</b><br>Green University of Bangladesh <i>(Currently Studying)</i></li>
-              <li style="margin-top: 8px;"><b>Higher Secondary Certificate (HSC)</b><br>Dania College, Dhaka <i>(Group: Science)</i></li>
-            </ul>
-          </div>
-          <div class="grid-col">
-            <div class="section-title">📜 Certifications</div>
-            <ul>
-              <li><b>HTML & CSS for Web Development</b> — Fundamentals</li>
-              <li><b>Public Speaking & Communication</b> — 10 Minute School</li>
-              <li><b>Digital Marketing Essentials</b> — 10 Minute School</li>
-              <li><b>Yoga & Psychology Fundamentals</b> — Quantum Method</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="grid-2col" style="margin-top: 15px;">
-          <div class="grid-col">
-            <div class="section-title">🤝 Leadership & Volunteer Work</div>
-            <ul>
-              <li><b>Campus Tech Mentor (GUB):</b> Mentoring peers in core programming logic, data structures, and native Android app development.</li>
-              <li><b>Community Tech Support:</b> Assisting local small business owners in migrating manual records to automated digital systems.</li>
-              <li><b>Community Volunteer:</b> Active participant in community well-being and social service programs through Quantum Method.</li>
-            </ul>
-          </div>
-          <div class="grid-col">
-            <div class="section-title">🌟 Professional Strengths</div>
-            <ul>
-              <li><b>Analytical Mindset:</b> Structured logical problem-solving and clean execution.</li>
-              <li><b>Product Mindset:</b> Focused on real-world utility, user experience, and architecture.</li>
-              <li><b>Fast Adaptability:</b> Quick to master emerging frameworks, tools, and AI tools.</li>
-              <li><b>Self-Discipline:</b> Proven ability to lead and execute full projects independently.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="section-title">🎯 Career Objective</div>
-        <p>To grow as a Full Stack Developer and Software Engineer by building scalable software products, SaaS platforms, and mobile applications that solve real-world problems. I aim to contribute to professional development teams while continuously improving my technical expertise and software architecture capabilities.</p>
-      </div>
-
-      <div class="page-footer-num">Page 3 of 3</div>
-    </div>
+  <div class="ats-note">
+    ATS-Optimized Single-Column Resume: Zero emojis, zero multi-column tables, standard section headings, and linear text flow for 100% compatibility with Workday, Greenhouse, Lever, Taleo, and PDF CV parsers.
   </div>
+
+  <main id="ats-resume">
+    <header class="resume-header">
+      <h1>MASRUR HOSSAIN SIAM</h1>
+      <div class="headline">Full Stack Software Engineer | SaaS, AI Systems &amp; Android Developer</div>
+      <div class="contact-line">
+        Location: Narayanganj, Bangladesh | Phone: +8801812497901 | Email: <a href="mailto:seaimmolla@gmail.com">seaimmolla@gmail.com</a><br>
+        Portfolio: <a href="https://masrur-siam.github.io" target="_blank">https://masrur-siam.github.io</a> |
+        GitHub: <a href="https://github.com/Masrur-Siam" target="_blank">https://github.com/Masrur-Siam</a> |
+        LinkedIn: <a href="https://linkedin.com/in/masrur-siam" target="_blank">https://linkedin.com/in/masrur-siam</a>
+      </div>
+    </header>
+
+    <section class="resume-section">
+      <h2>PROFESSIONAL SUMMARY</h2>
+      <p>Full Stack Software Engineer and B.Sc. in Computer Science &amp; Engineering undergraduate at Green University of Bangladesh with hands-on experience designing and shipping multi-tenant SaaS platforms, commercial web/mobile client solutions, AI automation tools, FFmpeg streaming engines, WebRTC peer-to-peer systems, and relational SQL databases. Proven record of delivering end-to-end production software across 24+ public GitHub repositories and commercial platforms.</p>
+    </section>
+
+    <section class="resume-section skills-list">
+      <h2>TECHNICAL SKILLS</h2>
+      <p><strong>Programming Languages:</strong> TypeScript, JavaScript (ES6+), Python, PHP 8.x, Java, Kotlin, C, SQL, HTML5, CSS3</p>
+      <p><strong>Frontend &amp; Frameworks:</strong> React 19, Next.js 16, Vite, Tailwind CSS, Bootstrap 5, Hugo, Responsive UI/UX</p>
+      <p><strong>Backend &amp; Databases:</strong> MySQL 8.0, PostgreSQL, Supabase (Auth, Storage, Deno Edge Functions, pg_cron), IndexedDB, REST APIs</p>
+      <p><strong>AI, Media &amp; Automation:</strong> FFmpeg, FFprobe, Sherpa-ONNX (Offline STT), Tesseract.js OCR, PDF.js, Prompt Engineering, LLM Integration (Gemini, OpenAI, Claude, Groq, Ollama), CustomTkinter, PyAutoGUI</p>
+      <p><strong>Mobile, Realtime &amp; Graphics:</strong> Android SDK, Capacitor Android, Progressive Web Apps (PWA), WebRTC (PeerJS), Three.js (WebGL), Web Audio API, Chrome Extensions (Manifest V3)</p>
+      <p><strong>Architecture &amp; Tools:</strong> Multi-Tenant SaaS Architecture, Role-Based Access Control (RBAC), Dijkstra's Algorithms, SQL Triggers, DFD/UML/SRS, Git, GitHub Actions, Docker, Vercel</p>
+    </section>
+
+    <section class="resume-section">
+      <h2>PROJECTS</h2>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">OmniTech.bond — Full-Stack Web, Android &amp; AI Solutions Platform</span>
+          <span class="entry-meta"><a href="https://omnitech.bond/" target="_blank">https://omnitech.bond/</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> HTML5, CSS3, JavaScript, Responsive UI, E-Commerce Cart Engine, QR Food Ordering, AI Chatbot Workflows, Android App Solutions</div>
+        <ul>
+          <li>Designed and launched a full-stack digital agency and interactive service showcase platform serving local and international clients across 8 service lines: E-Commerce Store (<a href="https://omnitech.bond/store" target="_blank">omnitech.bond/store</a>), QR Food Ordering &amp; Kitchen Dispatch (<a href="https://omnitech.bond/food" target="_blank">omnitech.bond/food</a>), Portfolio &amp; Personal Brand Hubs, Appointment Booking, AI Chatbots (WhatsApp/Facebook), Website Maintenance, and Android App Development.</li>
+          <li>Integrated live interactive product demos, instant-delivery digital product listings, SEO/OpenGraph metadata, and direct WhatsApp client order automation.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">MediSync — Live Chamber Smart Prescription Hub &amp; UML/DFD Studio</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/MediSync" target="_blank">github.com/Masrur-Siam/MediSync</a> | <a href="https://masrur-siam.github.io/MediSync/" target="_blank">Live Demo</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> JavaScript, HTML5, CSS3, PHP 8.x, MySQL 8.x, Apache Wildcard DNS, SVG Engine, pptxgenjs</div>
+        <ul>
+          <li>Architected a healthcare SaaS platform featuring wildcard physician sub-domains, scoped assistant appointment queues, and printable smart digital prescriptions.</li>
+          <li>Built a browser-based engineering studio generating interactive Level 0/1/2 DFDs, UML diagrams, SDLC workflows, CRC cards, and PPTX/SVG deliverables.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">DhakaFlix — Streaming Catalog &amp; Built-In FFmpeg Remuxing Engine</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/DhakaFlix" target="_blank">github.com/Masrur-Siam/DhakaFlix</a> | <a href="https://masrur-siam.github.io/DhakaFlix/" target="_blank">Live Demo</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> TypeScript, React 19, Vite, Tailwind CSS, Node.js, FFmpeg, FFprobe, GitHub Actions</div>
+        <ul>
+          <li>Engineered a sharded JSON media catalog indexing 39,565+ titles across 17 categories with instant search and zero database overhead.</li>
+          <li>Built a Node.js + FFmpeg proxy (media-proxy.mjs) performing live MKV demuxing, HEVC 10-bit to H.264 transcoding, AC3/DTS to AAC conversion, and WebVTT subtitle streaming.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">ViralPulse AI Studio — AI Viral Video Shorts Generator &amp; Stream Clipper</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/ViralPulse-AI-Studio" target="_blank">github.com/Masrur-Siam/ViralPulse-AI-Studio</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> Python, FFmpeg, Sherpa-ONNX Parakeet STT, Docker, Gemini/OpenAI/Claude/Groq/Ollama APIs</div>
+        <ul>
+          <li>Built a privacy-first desktop and Docker studio converting YouTube videos and Twitch/Kick/YouTube live streams into 9:16 vertical shorts via retention heatmap and chat velocity analysis.</li>
+          <li>Integrated 100% offline speech-to-text transcription using Sherpa-ONNX and automated word-by-word animated captions with SEO title generation.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">QShare — Privacy-First Ephemeral File Sharing SaaS</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/qshare" target="_blank">github.com/Masrur-Siam/qshare</a> | <a href="https://qshare69.vercel.app" target="_blank">qshare69.vercel.app</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> Next.js 16, React 19, TypeScript, Tailwind CSS, Supabase, Deno Edge Functions, pg_cron, PeerJS</div>
+        <ul>
+          <li>Developed a self-destructing file-sharing SaaS where uploaded assets and database metadata automatically purge every 5 minutes using Supabase Edge Functions and pg_cron.</li>
+          <li>Added instant QR code generation and PeerJS transfer support for cross-device sharing without authentication overhead.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">ShopMaster SaaS — Multi-Tenant Inventory &amp; Sales Management System</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/shopmaster" target="_blank">github.com/Masrur-Siam/shopmaster</a> | <a href="http://shopmaster.free.je" target="_blank">shopmaster.free.je</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> PHP 8.x, MySQL 8.0, JavaScript ES6, HTML5, CSS3</div>
+        <ul>
+          <li>Built a multi-tenant retail inventory and POS billing SaaS with isolated shop data silos, hashed authentication, real-time stock deduction, low-stock alerts, and revenue analytics.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Flag Battle Arena — 3D Spectator Physics Game &amp; Android PWA</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/Flag-Battle-Arena" target="_blank">github.com/Masrur-Siam/Flag-Battle-Arena</a> | <a href="https://masrur-siam.github.io/Flag-Battle-Arena/" target="_blank">Live Demo</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> JavaScript ES6+, Three.js (WebGL), Web Audio API, PWA Service Worker, Capacitor Android</div>
+        <ul>
+          <li>Created a 100% offline 3D spectator simulation game with custom rigid-body physics, procedural Web Audio synthesis, 4 AI personalities, 12 mini-game modes, 70+ nation flags, and Capacitor Android APK support.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">FShare — Instant Peer-to-Peer WebRTC File Transfer</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/fshare" target="_blank">github.com/Masrur-Siam/fshare</a> | <a href="https://masrur-siam.github.io/fshare/" target="_blank">Live Demo</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> WebRTC, PeerJS, JavaScript ES6+, Tailwind CSS, QRCode.js</div>
+        <ul>
+          <li>Implemented serverless browser-to-browser file streaming using 256 KB WebRTC data channel chunks, 6-digit pairing passcodes, and QR code scanning.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">StudyPulse — Offline-First Class Routine &amp; OCR/PDF PWA</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/StudyPulse" target="_blank">github.com/Masrur-Siam/StudyPulse</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> Progressive Web App (PWA), Tesseract.js OCR, PDF.js, IndexedDB, localStorage</div>
+        <ul>
+          <li>Designed an offline-first student routine PWA with local OCR and PDF table extraction, structured JSON import, and automated 10-minute, 5-minute, and start-time reminders.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">CalcHubBD — 60+ Localized Calculator Pro Suite</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/60-Plus-Calculator-Simple" target="_blank">github.com/Masrur-Siam/60-Plus-Calculator-Simple</a> | <a href="https://calculator60.vercel.app/" target="_blank">calculator60.vercel.app</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> HTML5, JavaScript ES6+, CSS3, Vercel</div>
+        <ul>
+          <li>Consolidated 60+ financial, business, academic, and health calculators with localized Bangladeshi tax/GPA logic and instant global search.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">DataLinkLab — Interactive Data Communication Simulator</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/DataLinkLab" target="_blank">github.com/Masrur-Siam/DataLinkLab</a> | <a href="https://masrur-siam.github.io/DataLinkLab/" target="_blank">Live Demo</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> JavaScript ES6+, HTML5, CSS3</div>
+        <ul>
+          <li>Built animated visual tutorials with live line-by-line algorithm execution for Line Encoding (NRZ-L, NRZ-I, Manchester), CRC Error Detection, Hamming Code Correction, Channel Noise (BER), and IPv4 Subnetting.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">TypeFlow Suite — Cross-Platform Desktop Auto-Typer &amp; Chrome Extension</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/TypeFlow-Desktop" target="_blank">TypeFlow-Desktop</a> | <a href="https://github.com/Masrur-Siam/typeflow-extension" target="_blank">typeflow-extension</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> Python, CustomTkinter, PyAutoGUI, pynput, JavaScript, Chrome Extension (Manifest V3)</div>
+        <ul>
+          <li>Developed a cross-platform desktop auto-typer with timed pacing, global hotkeys, ESC pause/resume, and standalone executables alongside a companion Chrome MV3 extension.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Bangladesh Smart-Logistics Network Optimizer (CSE208)</span>
+          <span class="entry-meta"><a href="https://github.com/Masrur-Siam/Bangladesh-Smart-Logistics-Network-Optimizer-ALGORITHM-project" target="_blank">GitHub Repository</a></span>
+        </div>
+        <div class="entry-tech"><strong>Technologies:</strong> C, Dijkstra's Shortest-Path Algorithm, Adjacency Matrix, Structs</div>
+        <ul>
+          <li>Implemented Dijkstra's O(V^2) shortest-path routing across 10 major cities in Bangladesh with multi-vehicle speed and fuel cost estimation.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="resume-section">
+      <h2>WORK EXPERIENCE</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Founder &amp; Full Stack Software Developer | OmniTech.bond &amp; Freelance</span>
+          <span class="entry-meta">Jan 2024 – Present | Narayanganj, Bangladesh</span>
+        </div>
+        <ul>
+          <li>Founded OmniTech.bond (<a href="https://omnitech.bond/" target="_blank">https://omnitech.bond/</a>), delivering full-stack web applications, E-Commerce engines, QR food ordering platforms, booking systems, AI chatbots, and Android applications.</li>
+          <li>Directed end-to-end software lifecycles from client requirement gathering and UI/UX design to backend APIs, MySQL/PostgreSQL database design, and Vercel/GitHub Pages deployment.</li>
+          <li>Applied AI prompt engineering and automation scripts to accelerate full-stack development, debugging, and QA testing.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="resume-section">
+      <h2>EDUCATION</h2>
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Bachelor of Science (B.Sc.) in Computer Science &amp; Engineering</span>
+          <span class="entry-meta">2024 – Present</span>
+        </div>
+        <p>Green University of Bangladesh | Relevant Coursework: Algorithms (CSE208), Database Management Systems (CSE210 — MySQL Triggers, Joins, ERD), Software Design (CSE-308), Data Communication, Web Programming.</p>
+      </article>
+      <article class="entry">
+        <div class="entry-header">
+          <span class="entry-title">Higher Secondary Certificate (HSC) — Science</span>
+          <span class="entry-meta">Completed</span>
+        </div>
+        <p>Dania College, Dhaka</p>
+      </article>
+    </section>
+
+    <section class="resume-section">
+      <h2>CERTIFICATIONS</h2>
+      <ul>
+        <li>HTML &amp; CSS for Web Development — Fundamentals</li>
+        <li>Digital Marketing Essentials — 10 Minute School</li>
+        <li>Public Speaking &amp; Communication — 10 Minute School</li>
+        <li>Yoga &amp; Psychology Fundamentals — Quantum Method</li>
+      </ul>
+    </section>
+
+    <section class="resume-section">
+      <h2>LEADERSHIP &amp; VOLUNTEERING</h2>
+      <ul>
+        <li><strong>Campus Tech Mentor (Green University of Bangladesh):</strong> Mentoring peers in programming fundamentals, algorithms, DBMS design, and full-stack software architecture.</li>
+        <li><strong>Community Tech Support:</strong> Assisting local small businesses in digitizing manual inventory and billing workflows.</li>
+        <li><strong>Community Volunteer:</strong> Active participant in community well-being and social service initiatives through Quantum Method.</li>
+      </ul>
+    </section>
+  </main>
 
   <script>
     function downloadVectorPDF() {
-      document.title = "Masrur_Hossain_Siam_Resume";
+      document.title = "Masrur_Hossain_Siam_ATS_Resume";
       window.print();
     }
-  </script>
 
+    function downloadPlainText() {
+      const el = document.getElementById("ats-resume");
+      const text = el.innerText.replace(/\n{3,}/g, "\n\n").trim();
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Masrur_Hossain_Siam_ATS_Resume.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+  </script>
 </body>
 </html>

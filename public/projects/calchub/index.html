@@ -1,294 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script><meta charset="UTF-8">
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="X-UA-Compatible" content="ie=edge">
-<meta http-equiv="Accept-CH" content="DPR, Viewport-Width, Width">
 <link rel="icon" href="/images/avatar.jpg" type="image/gif">
-
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
->
-<link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-      media="print" onload="this.media='all'" />
-<noscript>
-  <link
-          href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
-          rel="stylesheet">
-</noscript>
-
-
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/font.css" media="all">
-
-
-
-<meta property="og:url" content="http://localhost:1313/projects/calchub/">
-	<meta property="og:site_name" content="Masrur Hossain Siam | Software Developer">
-	<meta property="og:title" content="CalcHubBD - Pro Suite">
-	<meta property="og:description" content="A comprehensive calculation powerhouse featuring 60&#43; specialized tools tailored for regional and professional requirements.">
-	<meta property="og:locale" content="en">
-	<meta property="og:type" content="article">
-		<meta property="article:section" content="projects">
-		<meta property="article:published_time" content="2026-04-15T00:00:00+00:00">
-		<meta property="article:modified_time" content="2026-04-15T00:00:00+00:00">
-		<meta property="article:tag" content="React">
-		<meta property="article:tag" content="Next.js">
-		<meta property="article:tag" content="Tailwind CSS">
-		<meta property="article:tag" content="SaaS">
-
-
-	<meta name="twitter:card" content="summary">
-	<meta name="twitter:title" content="CalcHubBD - Pro Suite">
-	<meta name="twitter:description" content="A comprehensive calculation powerhouse featuring 60&#43; specialized tools tailored for regional and professional requirements.">
-
-
-
-
-
-<link rel="stylesheet" href="/bootstrap-5/css/bootstrap.min.css" media="all"><link rel="stylesheet" href="/css/header.css" media="all">
+<meta name="description" content="An all-in-one calculation powerhouse featuring 60+ specialized financial, business, academic, and health tools tailored for Bangladesh &amp; global users.">
+<link rel="stylesheet" href="/bootstrap-5/css/bootstrap.min.css" media="all">
+<link rel="stylesheet" href="/css/header.css" media="all">
 <link rel="stylesheet" href="/css/language-switcher.css" media="all">
 <link rel="stylesheet" href="/css/footer.css" media="all">
-
-
 <link rel="stylesheet" href="/css/theme.css" media="all">
-
 <style>
-    :root {
-        --text-color: #343a40;
-        --text-secondary-color: #6c757d;
-        --text-link-color: #007bff;
-        --background-color: #eaedf0;
-        --secondary-background-color: #64ffda1a;
-        --primary-color: #007bff;
-        --secondary-color: #f8f9fa;
-
-         
-        --text-color-dark: #e4e6eb;
-        --text-secondary-color-dark: #b0b3b8;
-        --text-link-color-dark: #ffffff;
-        --background-color-dark: #18191a;
-        --secondary-background-color-dark: #212529;
-        --primary-color-dark: #ffffff;
-        --secondary-color-dark: #212529;
-    }
-    body {
-        font-size: 1rem;
-        font-weight: 400;
-        line-height: 1.5;
-        text-align: left;
-    }
-
-    html {
-        background-color: var(--background-color) !important;
-    }
-
-    body::-webkit-scrollbar {
-        height: 0px;
-        width: 8px;
-        background-color: var(--background-color);
-    }
-
-    ::-webkit-scrollbar-track {
-        border-radius: 1rem;
-    }
-
-    ::-webkit-scrollbar-thumb {
-        border-radius: 1rem;
-        background: #b0b0b0;
-        outline: 1px solid var(--background-color);
-    }
-
-    #search-content::-webkit-scrollbar {
-        width: .5em;
-        height: .1em;
-        background-color: var(--background-color);
-    }
+  :root {
+    --text-color: #1e293b;
+    --text-secondary-color: #475569;
+    --text-link-color: #2563eb;
+    --background-color: #f1f5f9;
+    --secondary-background-color: #e2e8f0;
+    --primary-color: #2563eb;
+    --secondary-color: #ffffff;
+    --text-color-dark: #f1f5f9;
+    --text-secondary-color-dark: #94a3b8;
+    --text-link-color-dark: #38bdf8;
+    --background-color-dark: #0b1120;
+    --secondary-background-color-dark: #1e293b;
+    --primary-color-dark: #38bdf8;
+    --secondary-color-dark: #111827;
+  }
 </style>
-
-
-
-<meta name="description" content="A comprehensive calculation powerhouse featuring 60&#43; specialized tools tailored for regional and professional requirements.">
-<link rel="stylesheet" href="/css/single.css">
-
-
+<link rel="stylesheet" href="/css/single.css" media="all">
+<link rel="stylesheet" href="/css/custom.css" media="all">
 <script defer src="/fontawesome-6/all-6.4.2.js"></script>
-
-
-  
-  
-    <link rel="stylesheet" href="/style.css">
-  
-
-  <title>
-CalcHubBD - Pro Suite | Masrur Hossain Siam | Software Developer
-
-  </title>
+<script defer src="/js/animations.js"></script>
+<title>CalcHubBD — 60+ Simple Calculator Pro Suite | Masrur Hossain Siam | Software Developer</title>
 </head>
-
-<body class="light">
-  
-  
-<script>
-    let localStorageValue = localStorage.getItem("pref-theme");
-    let mediaQuery = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    switch (localStorageValue) {
-        case "dark":
-            document.documentElement.classList.add('dark');
-            document.body.classList.add('dark');
-            break;
-        case "light":
-            document.body.classList.remove('dark');
-            document.documentElement.classList.remove('dark');
-            break;
-        default:
-            if (mediaQuery) {
-                document.documentElement.classList.add('dark');
-                document.body.classList.add('dark');
-            }
-            break;
-    }
-</script>
-
-
-
-
-
+<body class="light dark">
 <header id="profileHeader">
-    <nav class="pt-3 navbar navbar-expand-lg ">
-        <div class="container-fluid mx-xs-2 mx-sm-5 mx-md-5 mx-lg-5">
-            
-            <a class="navbar-brand primary-font text-wrap" href="/">
-                
-                <img src="/images/avatar.jpg" width="30" height="30"
-                    class="d-inline-block align-top">
-                Masrur Siam
-                
-            </a>
-
-            
-                <div>
-                    <input id="search" autocomplete="off" class="form-control mr-sm-2 d-none d-md-block" placeholder='Search...'
-                        aria-label="Search" oninput="searchOnChange(event)">
-                </div>
-            
-
-            
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
-                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <svg aria-hidden="true" height="24" viewBox="0 0 16 16" version="1.1" width="24" data-view-component="true">
-                    <path fill-rule="evenodd" d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 100 1.5h12.5a.75.75 0 100-1.5H1.75z"></path>
-                </svg>
+  <nav class="pt-2 pb-2 navbar navbar-expand-lg">
+    <div class="container-fluid mx-xs-2 mx-sm-4 mx-lg-5">
+      <a class="navbar-brand primary-font text-wrap d-flex align-items-center gap-2" href="/">
+        <img src="/images/avatar.jpg" width="32" height="32" class="d-inline-block rounded-circle" style="object-fit: cover;">
+        <span>Masrur Siam</span>
+      </a>
+      <div class="ms-2">
+        <input id="search" autocomplete="off" class="form-control d-none d-md-block" placeholder="Search..." aria-label="Search" onclick="openSearch()" readonly>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <svg aria-hidden="true" height="24" viewBox="0 0 16 16" width="24"><path fill-rule="evenodd" d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 100 1.5h12.5a.75.75 0 100-1.5H1.75z"></path></svg>
+      </button>
+      <div class="collapse navbar-collapse text-wrap primary-font" id="navbarContent">
+        <ul class="navbar-nav ms-auto text-center align-items-lg-center gap-lg-2">
+          <li class="nav-item navbar-text d-block d-md-none my-2">
+            <input class="form-control" placeholder="Search..." onclick="openSearch()" readonly>
+          </li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/projects">Projects</a></li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/still-working">Still Working</a></li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/resume">Resume</a></li>
+          <li class="nav-item navbar-text ms-lg-2">
+            <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
+              <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
             </button>
-
-            
-            <div class="collapse navbar-collapse text-wrap primary-font" id="navbarContent">
-                <ul class="navbar-nav ms-auto text-center">
-                    
-                        <li class="nav-item navbar-text d-block d-md-none">
-                            <div class="nav-link">
-                                <input id="search" autocomplete="off" class="form-control mr-sm-2" placeholder='Search...' aria-label="Search" oninput="searchOnChange(event)">
-                            </div>
-                        </li>
-                    
-
-                    
-                    <li class="nav-item navbar-text">
-                        <a class="nav-link" href="/#about" aria-label="about">
-                            About Me
-                        </a>
-                    </li>
-                    
-
-                    
-
-                    
-
-                    
-
-                    
-
-                    
-
-                    
-
-                    
-                    
-                    
-                    
-                    <li class="nav-item navbar-text">
-                        <a class="nav-link" href="/" title="">
-                            
-                            Home
-                        </a>
-                    </li>
-                    
-                    
-                    
-                    
-                    <li class="nav-item navbar-text">
-                        <a class="nav-link" href="/projects" title="">
-                            
-                            Projects
-                        </a>
-                    </li>
-                    
-                    
-                    
-                    
-                    <li class="nav-item navbar-text">
-                        <a class="nav-link" href="/resume" title="">
-                            
-                            Resume
-                        </a>
-                    </li>
-                    
-                    
-                    
-                    
-                    <li class="nav-item navbar-text">
-                        <a class="nav-link" href="/contact" title="">
-                            
-                            Contact
-                        </a>
-                    </li>
-                    
-                    
-
-                    <li class="nav-item navbar-text">
-                        
-                        <div class="text-center">
-                            <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
-                                <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                                </svg>
-                                <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="5"></circle>
-                                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                                </svg>
-                            </button>
-                        </div>
-                    </li>
-                    
-
-                </ul>
-
-            </div>
-        </div>
-    </nav>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 </header>
 <div id="content">
 <section id="single">
@@ -296,353 +79,134 @@ CalcHubBD - Pro Suite | Masrur Hossain Siam | Software Developer
     <div class="row justify-content-center">
       <div class="col-sm-12 col-md-12 col-lg-9">
         <div class="pr-lg-4">
-          <div class="title mb-5">
-            <h1 class="text-center mb-4">CalcHubBD - Pro Suite</h1>
-            <div class="text-center">
-              
-              Apr 15, 2026
-
-              
-              <span id="readingTime">
-                min read
-              </span>
-              
+          <div class="title mb-4">
+            <h1 class="text-center mb-3">CalcHubBD — 60+ Simple Calculator Pro Suite</h1>
+            <div class="text-center mb-3 secondary-font">
+              <span class="badge project-cat-badge me-2">Web &amp; SaaS</span>
+              Dec 06, 2026
+            </div>
+            <div class="project-action-links text-center mb-4">
+              <a href="https://calculator60.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary-custom btn-sm mx-1 my-1"><i class="fas fa-external-link-alt me-1"></i> Live Preview</a>
+              <a href="https://github.com/Masrur-Siam/60-Plus-Calculator-Simple" target="_blank" rel="noopener" class="btn btn-outline-themed btn-sm mx-1 my-1"><i class="fab fa-github me-1"></i> GitHub Repo</a>
+              <a href="/projects" class="btn btn-outline-themed btn-sm mx-1 my-1"><i class="fas fa-arrow-left me-1"></i> All Projects</a>
             </div>
           </div>
-          
           <div class="featured-image">
-            <img class="img-fluid mx-auto d-block" src="/images/calchub-thumb.jpg" alt="CalcHubBD - Pro Suite">
+            <img class="img-fluid mx-auto d-block" src="/images/calchub-thumb.jpg" alt="CalcHubBD — 60+ Simple Calculator Pro Suite">
           </div>
-          
-          <article class="page-content  p-2">
-          <h3 id="project-overview">Project Overview</h3>
-<p><strong>CalcHubBD</strong> is an all-in-one calculation platform housing over 60 essential tools for both daily life and professional workflows. The platform is uniquely engineered to align with localized Bangladeshi standards, such as specific taxation rules and regional unit conversions, making it a highly relevant tool for the local market.</p>
-<h3 id="core-features">Core Features</h3>
+          <div class="text-center mb-4"><span class="badge bg-secondary mx-1 my-1 px-2 py-1">HTML5</span><span class="badge bg-secondary mx-1 my-1 px-2 py-1">JavaScript</span><span class="badge bg-secondary mx-1 my-1 px-2 py-1">Tailwind CSS</span><span class="badge bg-secondary mx-1 my-1 px-2 py-1">60+ Tools</span></div>
+          <article class="page-content p-2"><h3 id="project-overview">Project Overview</h3>
+<p><strong>CalcHubBD – Pro Suite</strong> consolidates over <strong>60 specialized calculators</strong> into a single high-speed dashboard. Designed for students, business owners, marketers, and developers, it integrates localized Bangladeshi calculation logic alongside global standards.</p>
+<h3 id="categories-core-features">Categories & Core Features</h3>
 <ul>
-<li><strong>60+ Specialized Tools:</strong>
+<li><strong>Basic & Math:</strong> Simple Calculator, Percentage, Ratio, Average, and Unit Converters.</li>
+<li><strong>Financial & Business:</strong> Profit & Loss, Salary Calculator, Expense Tracker, ROI, VAT/Tax, Break-Even, and Margin Calculators.</li>
+<li><strong>Academic & Health:</strong> GPA/CGPA, Scientific Math, Geometry, BMI, Calorie Counter, and Date/Time Tools.</li>
+<li><strong>Smart Global Search:</strong> Instant filtering across all 60+ tools with responsive mobile/desktop UI.</li>
+</ul>
+<h3 id="links">Links</h3>
 <ul>
-<li><strong>Financial:</strong> Advanced Loan EMI calculators, FD/RD return estimators, and localized VAT/Tax calculation engines.</li>
-<li><strong>Health &amp; Wellness:</strong> Tools for tracking BMI, BMR, and daily water intake requirements.</li>
-<li><strong>Academic:</strong> Precise GPA/CGPA calculators and comprehensive unit conversion tools.</li>
-<li><strong>Business Logic:</strong> Professional tools for calculating profit margins, markups, and inventory metrics.</li>
-</ul>
-</li>
-<li><strong>Localized Calculation Logic:</strong> Beyond global standards, the platform integrates regional currency formats and specific taxation laws applicable in Bangladesh.</li>
-<li><strong>Smart Global Search:</strong> Features an instant-discovery search system to help users find specific tools without navigating through complex menus.</li>
-<li><strong>Responsive Architecture:</strong> Built with <strong>Next.js</strong> and <strong>Tailwind CSS</strong> to ensure a seamless, high-performance experience across mobile, tablet, and desktop devices.</li>
-</ul>
-<h3 id="technical-stack">Technical Stack</h3>
-<ul>
-<li><strong>Frontend:</strong> <strong>Next.js (App Router)</strong> for optimized server-side rendering and high performance.</li>
-<li><strong>Styling:</strong> <strong>Tailwind CSS</strong> for a modern, utility-first design approach.</li>
-<li><strong>Deployment:</strong> Hosted on <strong>Vercel</strong>, optimized for lightning-fast loading speeds and global availability.</li>
-</ul>
-<h3 id="why-i-built-this">Why I Built This</h3>
-<p>Daily tasks often require switching between multiple apps or websites for simple calculations—whether it&rsquo;s checking a bank loan EMI or a student calculating their GPA. <strong>CalcHubBD</strong> was created to eliminate this friction by consolidating all these essential tools into a single, high-speed, and reliable platform.</p>
-
-          </article>
+<li><strong>Live Web App:</strong> <a href="https://calculator60.vercel.app/" target="_blank" rel="noopener">calculator60.vercel.app</a></li>
+<li><strong>Android / Drive Build:</strong> <a href="https://drive.google.com/file/d/1oJ015oQcueudZWfVHqNQVTDeCe-mY37h/view?usp=sharing" target="_blank" rel="noopener">Google Drive Release</a></li>
+<li><strong>GitHub Repository:</strong> <a href="https://github.com/Masrur-Siam/60-Plus-Calculator-Simple" target="_blank" rel="noopener">Masrur-Siam/60-Plus-Calculator-Simple</a></li>
+</ul></article>
         </div>
       </div>
       <div class="col-sm-12 col-md-12 col-lg-3">
-        <div id="stickySideBar" class="sticky-sidebar">
-          
-          <aside class="toc">
-              <h5>
-                Table Of Contents
-              </h5>
-              <div class="toc-content">
-                <nav id="TableOfContents">
-  <ul>
-    <li>
-      <ul>
-        <li><a href="#project-overview">Project Overview</a></li>
-        <li><a href="#core-features">Core Features</a></li>
-        <li><a href="#technical-stack">Technical Stack</a></li>
-        <li><a href="#why-i-built-this">Why I Built This</a></li>
-      </ul>
-    </li>
-  </ul>
-</nav>
-              </div>
-          </aside>
-          
-
-          
-          <aside class="tags">
-            <h5>Tags</h5>
-            <ul class="tags-ul list-unstyled list-inline">
-              
-              
-              <li class="list-inline-item"><a href="/tags/react"
-                target="_blank"
-              >React</a></li>
-              
-              
-              <li class="list-inline-item"><a href="/tags/next.js"
-                target="_blank"
-              >Next.js</a></li>
-              
-              
-              <li class="list-inline-item"><a href="/tags/tailwind-css"
-                target="_blank"
-              >Tailwind CSS</a></li>
-              
-              
-              <li class="list-inline-item"><a href="/tags/saas"
-                target="_blank"
-              >SaaS</a></li>
-              
-            </ul>
-          </aside>
-          
-
-          
-          <aside class="social">
-            <h5>Social</h5>
-            <div class="social-content">
-              <ul class="list-inline">
-                <li class="list-inline-item text-center">
-                  <a target="_blank" href="https://www.linkedin.com/feed/?shareActive=true&text=A%20comprehensive%20calculation%20powerhouse%20featuring%2060%2b%20specialized%20tools%20tailored%20for%20regional%20and%20professional%20requirements. http%3a%2f%2flocalhost%3a1313%2fprojects%2fcalchub%2f">
-                    <i class="fab fa-linkedin"></i>
-                  </a>
-                </li>
-                <li class="list-inline-item text-center">
-                  <a target="_blank" href='https://twitter.com/share?text=CalcHubBD%20-%20Pro%20Suite&url=http%3a%2f%2flocalhost%3a1313%2fprojects%2fcalchub%2f&hashtags=React%2cNext.js%2cTailwind%20CSS%2cSaaS'>
-                    <i class="fab fa-twitter"></i>
-                  </a>
-                </li>
-                <li class="list-inline-item text-center">
-                  <a target="_blank" href="https://api.whatsapp.com/send?text=CalcHubBD%20-%20Pro%20Suite: http%3a%2f%2flocalhost%3a1313%2fprojects%2fcalchub%2f">
-                    <i class="fab fa-whatsapp"></i>
-                  </a>
-                </li>
-                <li class="list-inline-item text-center">
-                  <a target="_blank" href='mailto:?subject=CalcHubBD%20-%20Pro%20Suite&amp;body=Check%20out%20this%20site http%3a%2f%2flocalhost%3a1313%2fprojects%2fcalchub%2f'>
-                    <i class="fa fa-envelope"></i>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </aside>
-          
+        <div id="stickySideBar" class="sticky-sidebar" style="top: 80px;">
+          <aside class="toc"><h5>Table Of Contents</h5><div class="toc-content"><nav id="TableOfContents"><ul><li><a href="#project-overview">Project Overview</a></li><li><a href="#categories-core-features">Categories &amp; Core Features</a></li><li><a href="#links">Links</a></li></ul></nav></div></aside>
+          <aside class="tags"><h5>Tags</h5><ul class="tags-ul list-unstyled list-inline"><li class="list-inline-item"><a href="/projects/">HTML5</a></li><li class="list-inline-item"><a href="/projects/">JavaScript</a></li><li class="list-inline-item"><a href="/projects/">Calculators</a></li><li class="list-inline-item"><a href="/projects/">SaaS</a></li><li class="list-inline-item"><a href="/projects/">Vercel</a></li></ul></aside>
         </div>
       </div>
     </div>
-    <div class="row">
-      <div class="col-sm-12 col-md-12 col-lg-9 p-4">
-        
-      </div>
-    </div>
   </div>
-  <button class="p-2 px-3" onclick="topFunction()" id="topScroll">
-    <i class="fas fa-angle-up"></i>
-  </button>
 </section>
-
-
-<div class="progress">
-  <div id="scroll-progress-bar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 </div>
-<Script src="/js/scrollProgressBar.js"></script>
-
-
-<script>
-  var topScroll = document.getElementById("topScroll");
-  window.onscroll = function() {scrollFunction()};
-
-  function scrollFunction() {
-    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-      topScroll.style.display = "block";
-    } else {
-      topScroll.style.display = "none";
-    }
-  }
-
-  function topFunction() {
-    document.body.scrollTop = 0;
-    document.documentElement.scrollTop = 0;
-  }
-
-  
-  let stickySideBarElem = document.getElementById("stickySideBar");
-  let stickyNavBar =  false ;
-  if(stickyNavBar) {
-    let headerElem = document.getElementById("profileHeader");
-    let headerHeight = headerElem.offsetHeight + 15;
-    stickySideBarElem.style.top = headerHeight + "px";
-  } else {
-    stickySideBarElem.style.top = "50px";
-  }
-</script>
-
-
-<script src="/js/readingTime.js"></script>
-
-
-
-  </div><footer>
-    
-
-
- 
-
-<div class="text-center pt-2">
-    
-    <span class="px-1">
-        <a href="https://github.com/masrur-siam" target="_blank" aria-label="github">
-            <svg xmlns="http://www.w3.org/2000/svg" width="2.7em" height="2.7em" viewBox="0 0 1792 1792">
-                <path id="footer-socialNetworks-github-svg-path"
-                    d="M522 1352q-8 9-20-3-13-11-4-19 8-9 20 3 12 11 4 19zm-42-61q9 12 0 19-8 6-17-7t0-18q9-7 17 6zm-61-60q-5 7-13 2-10-5-7-12 3-5 13-2 10 5 7 12zm31 34q-6 7-16-3-9-11-2-16 6-6 16 3 9 11 2 16zm129 112q-4 12-19 6-17-4-13-15t19-7q16 5 13 16zm63 5q0 11-16 11-17 2-17-11 0-11 16-11 17-2 17 11zm58-10q2 10-14 14t-18-8 14-15q16-2 18 9zm964-956v960q0 119-84.5 203.5t-203.5 84.5h-224q-16 0-24.5-1t-19.5-5-16-14.5-5-27.5v-239q0-97-52-142 57-6 102.5-18t94-39 81-66.5 53-105 20.5-150.5q0-121-79-206 37-91-8-204-28-9-81 11t-92 44l-38 24q-93-26-192-26t-192 26q-16-11-42.5-27t-83.5-38.5-86-13.5q-44 113-7 204-79 85-79 206 0 85 20.5 150t52.5 105 80.5 67 94 39 102.5 18q-40 36-49 103-21 10-45 15t-57 5-65.5-21.5-55.5-62.5q-19-32-48.5-52t-49.5-24l-20-3q-21 0-29 4.5t-5 11.5 9 14 13 12l7 5q22 10 43.5 38t31.5 51l10 23q13 38 44 61.5t67 30 69.5 7 55.5-3.5l23-4q0 38 .5 103t.5 68q0 22-11 33.5t-22 13-33 1.5h-224q-119 0-203.5-84.5t-84.5-203.5v-960q0-119 84.5-203.5t203.5-84.5h960q119 0 203.5 84.5t84.5 203.5z" />
-
-                <metadata>
-                    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
-                        xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:dc="http://purl.org/dc/elements/1.1/">
-                        <rdf:Description about="https://iconscout.com/legal#licenses"
-                            dc:title="Github, Online, Project, Hosting, Square"
-                            dc:description="Github, Online, Project, Hosting, Square" dc:publisher="Iconscout"
-                            dc:date="2016-12-14" dc:format="image/svg+xml" dc:language="en">
-                            <dc:creator>
-                                <rdf:Bag>
-                                    <rdf:li>Font Awesome</rdf:li>
-                                </rdf:Bag>
-                            </dc:creator>
-                        </rdf:Description>
-                    </rdf:RDF>
-                </metadata>
-            </svg>
-        </a>
-    </span>
-    
-
-    
-    <span class="px-1">
-        <a href="https://linkedin.com/in/masrur-siam" target="_blank" aria-label="linkedin">
-            <svg xmlns="http://www.w3.org/2000/svg" width='2.4em' height='2.4em' fill="#fff" aria-label="LinkedIn"
-                viewBox="0 0 512 512">
-                <rect width="512" height="512" fill="#0077b5" rx="15%" />
-                <circle cx="142" cy="138" r="37" />
-                <path stroke="#fff" stroke-width="66" d="M244 194v198M142 194v198" />
-                <path d="M276 282c0-20 13-40 36-40 24 0 33 18 33 45v105h66V279c0-61-32-89-76-89-34 0-51 19-59 32" />
-            </svg>
-        </a>
-    </span>
-    
-
-    
-
-    
-
-    
-</div><div class="container py-4">
-    <div class="row justify-content-center">
-        <div class="col-md-4 text-center">
-            
-                <div class="pb-2">
-                    <a href="http://localhost:1313/" title="Masrur Hossain Siam | Software Developer">
-                        <img alt="Footer logo" src="/images/avatar.jpg"
-                            height="40px" width="40px">
-                    </a>
-                </div>
-            
-            &copy; 2026  All Rights Reserved
-           
-        </div>
-    </div>
-</div>
-</footer><script src="/bootstrap-5/js/bootstrap.bundle.min.js"></script>
-<script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.documentElement.classList.add('dark');
-        document.body.classList.add('dark');
-    } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
-        document.documentElement.classList.remove('dark');
-    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.classList.add('dark');
-        document.body.classList.add('dark');
-    }
-
-</script>
-<script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
-            document.documentElement.classList.remove('dark');
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            document.body.classList.add('dark');
-            document.documentElement.classList.add('dark');
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
-
-    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-        return new bootstrap.Tooltip(tooltipTriggerEl)
-    })
-
-</script>
-
-
-    <script>
-      
-      window.searchIndexURL = "/index.json";
-    </script>
-    <script src="/js/search.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-  <section id="search-content" class="py-2">
-    <div class="container" id="search-results"></div>
-  </section>
-  <div id="search-modal" class="search-modal" style="display: none;">
-      <div class="search-container">
-          <div class="search-header">
-              <input type="text" id="search-input" placeholder="Search projects, resume, posts..." autocomplete="off">
-              <span class="close-search" onclick="closeSearch()">×</span>
-          </div>
-          <ul id="search-results">
-              </ul>
-          <div class="search-footer">
-              <span><kbd>↑↓</kbd> Navigate | <kbd>Enter</kbd> Open | <kbd>Esc</kbd> Close</span>
-          </div>
-      </div>
+<footer class="mt-4">
+  <div class="text-center pt-3">
+    <span class="px-2"><a href="https://github.com/Masrur-Siam" target="_blank" aria-label="github"><i class="fab fa-github fa-2x"></i></a></span>
+    <span class="px-2"><a href="https://linkedin.com/in/masrur-siam" target="_blank" aria-label="linkedin"><i class="fab fa-linkedin fa-2x"></i></a></span>
+    <span class="px-2"><a href="mailto:seaimmolla@gmail.com" target="_blank" aria-label="email"><i class="fas fa-envelope fa-2x"></i></a></span>
   </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
-  <script>
-      const searchModal = document.getElementById('search-modal');
-      const searchInput = document.getElementById('search-input');
-
-      function openSearch() {
-          searchModal.style.display = 'flex';
-          searchInput.focus();
-      }
-
-      function closeSearch() {
-          searchModal.style.display = 'none';
-          searchInput.value = '';
-      }
-
-      
-      document.addEventListener('keydown', function(e) {
-          if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-              e.preventDefault();
-              openSearch();
-          }
-          if (e.key === 'Escape') {
-              closeSearch();
-          }
-      });
-  </script>
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center">
+        <div class="pb-2">
+          <a href="/" title="Masrur Hossain Siam | Software Developer">
+            <img alt="Footer logo" src="/images/avatar.jpg" height="40" width="40" class="rounded-circle" style="object-fit: cover;">
+          </a>
+        </div>
+        <div class="secondary-font">&copy; 2026 Masrur Hossain Siam · Narayanganj, Bangladesh</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    const qp = new URLSearchParams(window.location.search).get("theme");
+    const pref = qp || localStorage.getItem("pref-theme");
+    if (pref === "light") {
+      document.body.classList.remove("dark");
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
+      document.body.classList.add("dark");
+    }
+  })();
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    if (document.body.className.includes("dark")) {
+      document.body.classList.remove("dark");
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("pref-theme", "light");
+    } else {
+      document.body.classList.add("dark");
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("pref-theme", "dark");
+    }
+  });
+</script>
+<div id="search-modal" class="search-modal" style="display: none;" onclick="if(event.target===this) closeSearch()">
+  <div class="search-container">
+    <div class="search-header">
+      <input type="text" id="search-input" placeholder="Search projects, resume, skills..." autocomplete="off">
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-footer">
+      <span><kbd>↑↓</kbd> Navigate | <kbd>Enter</kbd> Open | <kbd>Esc</kbd> Close</span>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
+<script>
+  const searchModal = document.getElementById('search-modal');
+  const searchInput = document.getElementById('search-input');
+  const resultsUl = document.getElementById('search-results');
+  let fuse = null;
+  async function ensureIndex() {
+    if (fuse) return;
+    const res = await fetch('/index.json');
+    const data = await res.json();
+    fuse = new Fuse(data, { keys: ['title', 'contents', 'section'], threshold: 0.35 });
+  }
+  async function openSearch() {
+    searchModal.style.display = 'flex';
+    searchInput.focus();
+    await ensureIndex();
+  }
+  function closeSearch() {
+    searchModal.style.display = 'none';
+    searchInput.value = '';
+    resultsUl.innerHTML = '';
+  }
+  searchInput.addEventListener('input', async () => {
+    await ensureIndex();
+    const q = searchInput.value.trim();
+    if (!q) { resultsUl.innerHTML = ''; return; }
+    const hits = fuse.search(q).slice(0, 8);
+    resultsUl.innerHTML = hits.map(h => `<li><a href="${h.item.permalink}">${h.item.title} <small style="opacity:.6">(${h.item.section || 'page'})</small></a></li>`).join('');
+  });
+</script>
+<script src="/js/search.js"></script>
 </body>
-
 </html>

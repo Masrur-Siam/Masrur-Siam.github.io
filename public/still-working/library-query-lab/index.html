@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="icon" href="/images/avatar.jpg" type="image/gif">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alata&family=Lora:ital,wght@0,400;0,500;0,600;0,700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/font.css" media="all">
+<meta name="description" content="MySQL library management database implementing MEMBER, BOOK, and BORROW tables with integrity constraints, ENUM statuses, and analytical queries.">
+<link rel="stylesheet" href="/bootstrap-5/css/bootstrap.min.css" media="all">
+<link rel="stylesheet" href="/css/header.css" media="all">
+<link rel="stylesheet" href="/css/language-switcher.css" media="all">
+<link rel="stylesheet" href="/css/footer.css" media="all">
+<link rel="stylesheet" href="/css/theme.css" media="all">
+<style>
+  :root {
+    --text-color: #1e293b;
+    --text-secondary-color: #475569;
+    --text-link-color: #2563eb;
+    --background-color: #f1f5f9;
+    --secondary-background-color: #e2e8f0;
+    --primary-color: #2563eb;
+    --secondary-color: #ffffff;
+    --text-color-dark: #f1f5f9;
+    --text-secondary-color-dark: #94a3b8;
+    --text-link-color-dark: #38bdf8;
+    --background-color-dark: #0b1120;
+    --secondary-background-color-dark: #1e293b;
+    --primary-color-dark: #38bdf8;
+    --secondary-color-dark: #111827;
+  }
+</style>
+<link rel="stylesheet" href="/css/single.css" media="all">
+<link rel="stylesheet" href="/css/custom.css" media="all">
+<script defer src="/fontawesome-6/all-6.4.2.js"></script>
+<script defer src="/js/animations.js"></script>
+<title>Library Query Lab — MySQL Schema &amp; Constraints | Masrur Hossain Siam | Software Developer</title>
+</head>
+<body class="light dark">
+<header id="profileHeader">
+  <nav class="pt-2 pb-2 navbar navbar-expand-lg">
+    <div class="container-fluid mx-xs-2 mx-sm-4 mx-lg-5">
+      <a class="navbar-brand primary-font text-wrap d-flex align-items-center gap-2" href="/">
+        <img src="/images/avatar.jpg" width="32" height="32" class="d-inline-block rounded-circle" style="object-fit: cover;">
+        <span>Masrur Siam</span>
+      </a>
+      <div class="ms-2">
+        <input id="search" autocomplete="off" class="form-control d-none d-md-block" placeholder="Search..." aria-label="Search" onclick="openSearch()" readonly>
+      </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <svg aria-hidden="true" height="24" viewBox="0 0 16 16" width="24"><path fill-rule="evenodd" d="M1 2.75A.75.75 0 011.75 2h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 2.75zm0 5A.75.75 0 011.75 7h12.5a.75.75 0 110 1.5H1.75A.75.75 0 011 7.75zM1.75 12a.75.75 0 100 1.5h12.5a.75.75 0 100-1.5H1.75z"></path></svg>
+      </button>
+      <div class="collapse navbar-collapse text-wrap primary-font" id="navbarContent">
+        <ul class="navbar-nav ms-auto text-center align-items-lg-center gap-lg-2">
+          <li class="nav-item navbar-text d-block d-md-none my-2">
+            <input class="form-control" placeholder="Search..." onclick="openSearch()" readonly>
+          </li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/projects">Projects</a></li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/still-working">Still Working</a></li>
+          <li class="nav-item navbar-text"><a class="nav-link" href="/resume">Resume</a></li>
+          <li class="nav-item navbar-text ms-lg-2">
+            <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle Dark/Light Mode">
+              <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+              <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+<div id="content">
+<section id="single">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-12 col-lg-9">
+        <div class="pr-lg-4">
+          <div class="title mb-4">
+            <h1 class="text-center mb-3">Library Query Lab — MySQL Schema &amp; Constraints</h1>
+            <div class="text-center mb-3 secondary-font">
+              <span class="badge project-cat-badge me-2">Still Working / Lab</span>
+              Apr 13, 2026
+            </div>
+            <div class="project-action-links text-center mb-4">
+              <a href="https://masrur-siam.github.io/database-library_query_lab/" target="_blank" rel="noopener" class="btn btn-primary-custom btn-sm mx-1 my-1"><i class="fas fa-external-link-alt me-1"></i> Live Preview</a>
+              <a href="https://github.com/Masrur-Siam/database-library_query_lab" target="_blank" rel="noopener" class="btn btn-outline-themed btn-sm mx-1 my-1"><i class="fab fa-github me-1"></i> GitHub Repo</a>
+              <a href="/still-working" class="btn btn-outline-themed btn-sm mx-1 my-1"><i class="fas fa-arrow-left me-1"></i> Still Working Page</a>
+            </div>
+          </div>
+          <div class="featured-image">
+            <img class="img-fluid mx-auto d-block" src="/images/projects/library-query-thumb.jpg" alt="Library Query Lab — MySQL Schema &amp; Constraints">
+          </div>
+          <div class="text-center mb-4"><span class="badge bg-secondary mx-1 my-1 px-2 py-1">MySQL</span><span class="badge bg-secondary mx-1 my-1 px-2 py-1">SQL Constraints</span><span class="badge bg-secondary mx-1 my-1 px-2 py-1">phpMyAdmin</span><span class="badge bg-secondary mx-1 my-1 px-2 py-1">DBMS Lab</span></div>
+          <article class="page-content p-2"><h3 id="project-overview">Project Overview</h3>
+<p><strong>Library Query Lab (<code>library_query_lab</code>)</strong> is a MySQL relational database project managing library members, books, and borrowing records with Bangladeshi context sample datasets.</p>
+<h3 id="key-implementations">Key Implementations</h3>
+<ul>
+<li><strong>Integrity Constraints:</strong> <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK</code>, <code>DEFAULT</code>, and <code>ENUM</code> availability status.</li>
+<li><strong>Querying & Reporting:</strong> <code>SELECT</code>, <code>DISTINCT</code>, <code>LIMIT</code>, <code>WHERE</code>, <code>LIKE</code>, <code>BETWEEN</code>, <code>IN</code>, <code>GROUP BY</code>, and <code>ORDER BY</code> analytical queries.</li>
+</ul>
+<h3 id="database-output-preview">Database Output Preview</h3>
+<p><img src="/images/projects/library-query-members.jpg" alt="Library Member Records" class="img-fluid my-3"></p>
+<h3 id="links">Links</h3>
+<ul>
+<li><strong>GitHub Repository:</strong> <a href="https://github.com/Masrur-Siam/database-library_query_lab" target="_blank" rel="noopener">Masrur-Siam/database-library_query_lab</a></li>
+</ul></article>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-3">
+        <div id="stickySideBar" class="sticky-sidebar" style="top: 80px;">
+          <aside class="toc"><h5>Table Of Contents</h5><div class="toc-content"><nav id="TableOfContents"><ul><li><a href="#project-overview">Project Overview</a></li><li><a href="#key-implementations">Key Implementations</a></li><li><a href="#database-output-preview">Database Output Preview</a></li><li><a href="#links">Links</a></li></ul></nav></div></aside>
+          <aside class="tags"><h5>Tags</h5><ul class="tags-ul list-unstyled list-inline"><li class="list-inline-item"><a href="/still-working/">MySQL</a></li><li class="list-inline-item"><a href="/still-working/">SQL</a></li><li class="list-inline-item"><a href="/still-working/">Constraints</a></li><li class="list-inline-item"><a href="/still-working/">Library DB</a></li><li class="list-inline-item"><a href="/still-working/">DBMS</a></li></ul></aside>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+<footer class="mt-4">
+  <div class="text-center pt-3">
+    <span class="px-2"><a href="https://github.com/Masrur-Siam" target="_blank" aria-label="github"><i class="fab fa-github fa-2x"></i></a></span>
+    <span class="px-2"><a href="https://linkedin.com/in/masrur-siam" target="_blank" aria-label="linkedin"><i class="fab fa-linkedin fa-2x"></i></a></span>
+    <span class="px-2"><a href="mailto:seaimmolla@gmail.com" target="_blank" aria-label="email"><i class="fas fa-envelope fa-2x"></i></a></span>
+  </div>
+  <div class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6 text-center">
+        <div class="pb-2">
+          <a href="/" title="Masrur Hossain Siam | Software Developer">
+            <img alt="Footer logo" src="/images/avatar.jpg" height="40" width="40" class="rounded-circle" style="object-fit: cover;">
+          </a>
+        </div>
+        <div class="secondary-font">&copy; 2026 Masrur Hossain Siam · Narayanganj, Bangladesh</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/bootstrap-5/js/bootstrap.bundle.min.js"></script>
+<script>
+  (function() {
+    const qp = new URLSearchParams(window.location.search).get("theme");
+    const pref = qp || localStorage.getItem("pref-theme");
+    if (pref === "light") {
+      document.body.classList.remove("dark");
+      document.documentElement.classList.remove("dark");
+    } else {
+      document.documentElement.classList.add("dark");
+      document.body.classList.add("dark");
+    }
+  })();
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    if (document.body.className.includes("dark")) {
+      document.body.classList.remove("dark");
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("pref-theme", "light");
+    } else {
+      document.body.classList.add("dark");
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("pref-theme", "dark");
+    }
+  });
+</script>
+<div id="search-modal" class="search-modal" style="display: none;" onclick="if(event.target===this) closeSearch()">
+  <div class="search-container">
+    <div class="search-header">
+      <input type="text" id="search-input" placeholder="Search projects, resume, skills..." autocomplete="off">
+    </div>
+    <ul id="search-results"></ul>
+    <div class="search-footer">
+      <span><kbd>↑↓</kbd> Navigate | <kbd>Enter</kbd> Open | <kbd>Esc</kbd> Close</span>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js/dist/fuse.min.js"></script>
+<script>
+  const searchModal = document.getElementById('search-modal');
+  const searchInput = document.getElementById('search-input');
+  const resultsUl = document.getElementById('search-results');
+  let fuse = null;
+  async function ensureIndex() {
+    if (fuse) return;
+    const res = await fetch('/index.json');
+    const data = await res.json();
+    fuse = new Fuse(data, { keys: ['title', 'contents', 'section'], threshold: 0.35 });
+  }
+  async function openSearch() {
+    searchModal.style.display = 'flex';
+    searchInput.focus();
+    await ensureIndex();
+  }
+  function closeSearch() {
+    searchModal.style.display = 'none';
+    searchInput.value = '';
+    resultsUl.innerHTML = '';
+  }
+  searchInput.addEventListener('input', async () => {
+    await ensureIndex();
+    const q = searchInput.value.trim();
+    if (!q) { resultsUl.innerHTML = ''; return; }
+    const hits = fuse.search(q).slice(0, 8);
+    resultsUl.innerHTML = hits.map(h => `<li><a href="${h.item.permalink}">${h.item.title} <small style="opacity:.6">(${h.item.section || 'page'})</small></a></li>`).join('');
+  });
+</script>
+<script src="/js/search.js"></script>
+</body>
+</html>

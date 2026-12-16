@@ -1,31 +1,27 @@
 ---
-title: "CalcHubBD - Pro Suite"
-date: 2026-04-15
-description: "A comprehensive calculation powerhouse featuring 60+ specialized tools tailored for regional and professional requirements."
+title: "CalcHubBD — 60+ Simple Calculator Pro Suite"
+date: 2026-12-06
+description: "An all-in-one calculation powerhouse featuring 60+ specialized financial, business, academic, and health tools tailored for Bangladesh & global users."
+category: "Web & SaaS"
 featured: true
-tags: ["React", "Next.js", "Tailwind CSS", "SaaS"]
-external_link: "https://drive.google.com/file/d/1oJ015oQcueudZWfVHqNQVTDeCe-mY37h/view?usp=sharing"
+showInHome: true
+badges: ["HTML5", "JavaScript", "Tailwind CSS", "60+ Tools"]
+tags: ["HTML5", "JavaScript", "Calculators", "SaaS", "Vercel"]
+external_link: "https://calculator60.vercel.app/"
 repo_link: "https://github.com/Masrur-Siam/60-Plus-Calculator-Simple"
 image: "/images/calchub-thumb.jpg"
 ---
 
 ### Project Overview
-**CalcHubBD** is an all-in-one calculation platform housing over 60 essential tools for both daily life and professional workflows. The platform is uniquely engineered to align with localized Bangladeshi standards, such as specific taxation rules and regional unit conversions, making it a highly relevant tool for the local market.
+**CalcHubBD – Pro Suite** consolidates over **60 specialized calculators** into a single high-speed dashboard. Designed for students, business owners, marketers, and developers, it integrates localized Bangladeshi calculation logic alongside global standards.
 
-### Core Features
-* **60+ Specialized Tools:**
-    * **Financial:** Advanced Loan EMI calculators, FD/RD return estimators, and localized VAT/Tax calculation engines.
-    * **Health & Wellness:** Tools for tracking BMI, BMR, and daily water intake requirements.
-    * **Academic:** Precise GPA/CGPA calculators and comprehensive unit conversion tools.
-    * **Business Logic:** Professional tools for calculating profit margins, markups, and inventory metrics.
-* **Localized Calculation Logic:** Beyond global standards, the platform integrates regional currency formats and specific taxation laws applicable in Bangladesh.
-* **Smart Global Search:** Features an instant-discovery search system to help users find specific tools without navigating through complex menus.
-* **Responsive Architecture:** Built with **Next.js** and **Tailwind CSS** to ensure a seamless, high-performance experience across mobile, tablet, and desktop devices.
+### Categories & Core Features
+* **Basic & Math:** Simple Calculator, Percentage, Ratio, Average, and Unit Converters.
+* **Financial & Business:** Profit & Loss, Salary Calculator, Expense Tracker, ROI, VAT/Tax, Break-Even, and Margin Calculators.
+* **Academic & Health:** GPA/CGPA, Scientific Math, Geometry, BMI, Calorie Counter, and Date/Time Tools.
+* **Smart Global Search:** Instant filtering across all 60+ tools with responsive mobile/desktop UI.
 
-### Technical Stack
-* **Frontend:** **Next.js (App Router)** for optimized server-side rendering and high performance.
-* **Styling:** **Tailwind CSS** for a modern, utility-first design approach.
-* **Deployment:** Hosted on **Vercel**, optimized for lightning-fast loading speeds and global availability.
-
-### Why I Built This
-Daily tasks often require switching between multiple apps or websites for simple calculations—whether it's checking a bank loan EMI or a student calculating their GPA. **CalcHubBD** was created to eliminate this friction by consolidating all these essential tools into a single, high-speed, and reliable platform.
+### Links
+* **Live Web App:** [calculator60.vercel.app](https://calculator60.vercel.app/)
+* **Android / Drive Build:** [Google Drive Release](https://drive.google.com/file/d/1oJ015oQcueudZWfVHqNQVTDeCe-mY37h/view?usp=sharing)
+* **GitHub Repository:** [Masrur-Siam/60-Plus-Calculator-Simple](https://github.com/Masrur-Siam/60-Plus-Calculator-Simple)

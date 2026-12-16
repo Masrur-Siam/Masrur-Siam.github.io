@@ -1,0 +1,105 @@
+{{ define "head" }}
+<meta name="description" content="{{ .Params.description }}">
+<link rel="stylesheet" href="{{ (printf "%scss/single.css" (.Site.Params.staticPath | default "")) | relURL }}">
+<script defer src="{{ (printf "%sfontawesome-6/all-6.4.2.js" (.Site.Params.staticPath | default "")) | relURL }}"></script>
+{{ end }}
+
+{{ define "title" }}
+{{ .Title }} | {{ .Site.Title }}
+{{ end }}
+
+{{ define "main" }}
+<section id="single">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-12 col-md-12 col-lg-9">
+        <div class="pr-lg-4">
+          <div class="title mb-4">
+            <h1 class="text-center mb-3">{{ .Title }}</h1>
+            <div class="text-center mb-3">
+              {{ with .Params.category }}
+                <span class="badge bg-primary me-2">{{ . }}</span>
+              {{ end }}
+              {{ .Date | time.Format "Jan 2, 2006" }}
+            </div>
+            <div class="project-action-links text-center mb-4">
+              {{ with .Params.external_link }}
+              <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm mx-1 my-1">
+                <i class="fas fa-external-link-alt me-1"></i> Live Demo / App
+              </a>
+              {{ end }}
+              {{ with .Params.repo_link }}
+              <a href="{{ . }}" target="_blank" rel="noopener" class="btn btn-outline-secondary btn-sm mx-1 my-1">
+                <i class="fab fa-github me-1"></i> View Source on GitHub
+              </a>
+              {{ end }}
+              <a href="/projects" class="btn btn-outline-secondary btn-sm mx-1 my-1">
+                <i class="fas fa-arrow-left me-1"></i> All Projects
+              </a>
+            </div>
+          </div>
+          {{ if .Params.image }}
+          <div class="featured-image">
+            <img class="img-fluid mx-auto d-block" src="{{ .Params.image }}" alt="{{ .Title }}">
+          </div>
+          {{ end }}
+          {{ if .Params.badges }}
+          <div class="text-center mb-4">
+            {{ range .Params.badges }}
+            <span class="badge bg-secondary mx-1 my-1 px-2 py-1">{{ . }}</span>
+            {{ end }}
+          </div>
+          {{ end }}
+          <article class="page-content p-2">
+          {{ .Content | emojify }}
+          </article>
+        </div>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-3">
+        <div id="stickySideBar" class="sticky-sidebar">
+          {{ if .Params.toc | default true }}
+          <aside class="toc">
+              <h5>{{ .Site.Params.terms.toc | default (i18n "toc") }}</h5>
+              <div class="toc-content">
+                {{ .TableOfContents }}
+              </div>
+          </aside>
+          {{ end }}
+
+          {{ if .Params.tags }}
+          <aside class="tags">
+            <h5>{{ .Site.Params.terms.tags | default (i18n "tags") }}</h5>
+            <ul class="tags-ul list-unstyled list-inline">
+              {{ range .Params.tags }}
+              {{ $tagURL := printf "tags/%s" (. | urlize) }}
+              <li class="list-inline-item"><a href="{{ $tagURL | relLangURL }}"
+                {{ if site.Params.singlePages.tags.openInNewTab | default true }}target="_blank"{{ end }}
+              >{{ . }}</a></li>
+              {{ end }}
+            </ul>
+          </aside>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <button class="p-2 px-3" onclick="topFunction()" id="topScroll">
+    <i class="fas fa-angle-up"></i>
+  </button>
+</section>
+
+<script>
+  var topScroll = document.getElementById("topScroll");
+  window.onscroll = function() {
+    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+      topScroll.style.display = "block";
+    } else {
+      topScroll.style.display = "none";
+    }
+  };
+  function topFunction() {
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
+  }
+</script>
+{{ end }}
